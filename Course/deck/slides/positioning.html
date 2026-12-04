@@ -1,0 +1,20 @@
+<section id="positioning" class="has-source" data-transition="fade">
+<div class="head"><p class="eyebrow">How it works · 1 of 8</p><h2>Where am I? Rings of accuracy</h2><p class="lede">Each sensor narrows the guess. Only the camera gets you to centimetres.</p></div>
+<div class="row" style="gap:64px;align-items:center">
+<div style="position:relative;width:560px;height:560px">
+<svg class="pop" style="--i:0;position:absolute;left:0;top:0" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="270" fill="#A493FF" fill-opacity="0.10" stroke="#A493FF" stroke-opacity="0.5" stroke-width="3"/></svg>
+<svg class="pop" style="--i:1;position:absolute;left:0;top:0" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="200" fill="#A493FF" fill-opacity="0.18" stroke="#A493FF" stroke-width="3"/></svg>
+<svg class="pop" style="--i:2;position:absolute;left:0;top:0" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="130" fill="#B8BBCC" fill-opacity="0.18" stroke="#B8BBCC" stroke-width="3"/></svg>
+<svg class="pop" style="--i:3;position:absolute;left:0;top:0" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="40" fill="#F2B33D" stroke="#F2B33D" stroke-width="3"/><circle cx="280" cy="280" r="40" fill="none" stroke="#F2B33D" stroke-opacity="0.4" stroke-width="12"/></svg>
+</div>
+<div class="col grow" style="gap:16px">
+<div class="card slidein" style="--i:1;flex-direction:row;align-items:center;gap:24px;padding:20px 32px"><p class="num violet" style="width:230px;font-size:44px">Cell, Wi-Fi</p><p class="small">Coarse fix, works indoors, needs a database of known towers and hotspots</p></div>
+<div class="card slidein" style="--i:2;flex-direction:row;align-items:center;gap:24px;padding:20px 32px"><p class="num violet" style="width:230px;font-size:44px">GNSS</p><p class="small">GPS and friends: metres in the open, poor between tall buildings</p></div>
+<div class="card slidein" style="--i:3;flex-direction:row;align-items:center;gap:24px;padding:20px 32px"><p class="num" style="width:230px;font-size:44px;color:#B8BBCC">IMU</p><p class="small">Gyro, accelerometer, compass: smooth motion and heading, but it drifts</p></div>
+<div class="card amber slidein pulse" style="--i:4;flex-direction:row;align-items:center;gap:24px;padding:20px 32px"><p class="num" style="width:230px;font-size:44px">VPS</p><p class="small">Camera vs. 3D map: centimetres in mapped areas, also corrects GPS</p></div>
+</div>
+</div>
+<p class="source">Source: Niantic Spatial VPS 2.0 launch coverage, GeekWire, 7 Apr 2026; Google ARCore docs</p>
+<aside>Walk the rings from the outside in. Cell and Wi-Fi positioning compares what the phone hears to a database of towers and hotspots: coarse, but it works indoors. GNSS (GPS, Galileo and others) gives metres under open sky and gets confused in street canyons. The IMU (gyro, accelerometer, compass) is great for relative motion and heading but drifts. A Visual Positioning System uses the camera image and a 3D map; Niantic describes centimetre-level results in mapped areas. For calibration: Google’s own docs quote typical Geospatial accuracy of about 5 m and 5 degrees, so “centimetres” is the best case for a dense, scanned site, not a promise everywhere. I deliberately give no exact GNSS number: it depends on device, sky view and city.
+Sources: https://www.geekwire.com/2026/from-pokemon-go-to-physical-ai-niantic-spatial-unveils-its-global-3d-mapping-platform/ ; https://developers.google.com/ar/develop/unity-arf/geospatial/enable-android</aside>
+</section>

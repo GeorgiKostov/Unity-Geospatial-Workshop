@@ -1,0 +1,15 @@
+<section id="splats" class="has-source" data-transition="fade">
+<div class="head"><p class="eyebrow">How it works · 8 of 8</p><h2>3D capture: everyone is a mapper</h2><p class="lede">Scan a place with a phone, use it as content or as a map.</p></div>
+<div class="row" style="gap:32px">
+<div class="col grow" style="gap:16px">
+<div class="card rise" style="--i:0"><h3>Gaussian splatting</h3><p class="body">A scene as millions of tiny 3D blobs, trained from photos. Photoreal, but no semantics or clean geometry.</p></div>
+<div class="card amber rise" style="--i:1"><h3>Scaniverse</h3><p class="body">On-device splat capture. Export PLY or SPZ (Niantic’s compressed format), since Jul 2026 also USDZ.</p></div>
+<div class="card rise" style="--i:2"><h3>Overture Maps buildings</h3><p class="body">Open data, OpenStreetMap first. Release 18 Nov 2026: +10.3M buildings.</p></div>
+</div>
+<div class="col" style="width:560px;gap:12px"><div style="overflow:hidden;border-radius:20px;width:560px;height:492px"><img class="photo ken" src="/_blob/dbef899d375b5aca8fa2488ac6ea2933" alt="Niantic news post about the split into Niantic Spatial" width="560" height="492" style="width:560px;height:492px"></div><p class="caption">Scaniverse now lives at Niantic Spatial</p></div>
+</div>
+<p class="source">Source: radiancefields.com, 2026; Robotics &amp; Automation News, 7 Jul 2026; Overture release notes, 18 Nov 2026</p>
+<aside>Capture is the other half of mapping. A Gaussian splat reconstructs a scene as many small coloured 3D blobs and looks photographic. Scaniverse (Niantic Spatial) does it on the phone, exports PLY and SPZ, and since July 2026 USDZ (splat plus a derived mesh, aimed at robot simulation). Caveat: splats carry no semantics or topology, so they are great to look at, weaker for gameplay logic. Demo idea: scan an object, import the PLY or SPZ into Unity live. For building footprints and points of interest, Overture Maps is open data: OpenStreetMap is its highest-priority source for buildings; the 18 Nov 2026 release added 10.3M buildings. Tip: pull POIs from Overture instead of paying per call for a Places API. Not verified, so left out: reported SPZ 4 speed claims.
+Videos: https://youtu.be/Arrr6ezwJ_4 ; https://youtu.be/1LQh_lm0VoM
+Sources: https://radiancefields.com/scaniverse-adds-usdz-export-to-splats ; https://docs.overturemaps.org/</aside>
+</section>

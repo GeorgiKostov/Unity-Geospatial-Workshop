@@ -1,0 +1,25 @@
+<section id="accuracy" class="has-source" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Best practices · 3 of 4</p>
+<h2>Technical practice</h2>
+<p class="lede">Assume the position is wrong. Design so it does not matter.</p>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:0"><div style="display:flex;flex-direction:row;gap:16px;align-items:center"><x-icon class="icon" name="Activity"></x-icon><h3>Smooth the jitter</h3></div><p class="body">Low-pass filter position and compass heading. Never snap to raw fixes.</p></div>
+<div class="card rise" style="--i:1"><div style="display:flex;flex-direction:row;gap:16px;align-items:center"><x-icon class="icon" name="Search"></x-icon><h3>Use the accuracy radius</h3></div><p class="body">Trigger on distance plus the reported error, and show it in a debug view.</p></div>
+<div class="card rise" style="--i:2"><div style="display:flex;flex-direction:row;gap:16px;align-items:center"><x-icon class="icon" name="Lightning"></x-icon><h3>Battery</h3></div><p class="body">Lower the update rate when idle. Test on a real phone for a full hour.</p></div>
+<div class="card rise" style="--i:3"><div style="display:flex;flex-direction:row;gap:16px;align-items:center"><x-icon class="icon violet" name="Lock"></x-icon><h3>Anti-spoofing</h3></div><p class="body">An app cannot authenticate OS-provided GPS. Check plausibility on the server.</p></div>
+<div class="card rise" style="--i:4"><div style="display:flex;flex-direction:row;gap:16px;align-items:center"><x-icon class="icon" name="Cloud"></x-icon><h3>Poor signal</h3></div><p class="body">Cache content, offer a map or list fallback, plan for unreachable spots.</p></div>
+<div class="card rise" style="--i:5"><div style="display:flex;flex-direction:row;gap:16px;align-items:center"><x-icon class="icon" name="Code"></x-icon><h3>Editor simulation</h3></div><p class="body">Put a mock location provider behind an interface. Walk the route at your desk.</p></div>
+</div>
+<p class="source">Source: Android Developers Blog 2020; Niantic Spatial community; Tripwire. Battery advice: general practice.</p>
+<aside>This is the “final thoughts” list from last year, made concrete. Jitter: smooth position and heading instead of trusting each raw fix. Accuracy radius: Android and iOS report an error estimate with every location, so use it. Google’s Geospatial docs quote typical VPS accuracy around 5 m and 5 degrees, so even the good case is not centimetres.
+
+Anti-spoofing: Niantic bans spoofing and terminates accounts, but an app cannot authenticate the location the operating system gives it. A Niantic Spatial forum answer said no anti-spoofing library exists (possibly outdated). Server-side plausibility checks, such as impossible speeds, are my suggestion, not a sourced guideline.
+
+Battery: the research found no sourced figure or official guidance, so this card is general practice. Say so, and let students measure it in the workshop.
+
+Offline and editor testing: last year’s deck already said “plan for inaccurate, old or unreachable POIs”. A mock provider lets you test all of that without leaving the desk. Unity Remote streams real GPS and compass from a phone to the Editor.
+
+Sources: https://community.nianticspatial.com/t/spoofing-protection/1566 ; https://www.tripwire.com/state-of-security/emerging-threats-posed-reality-gaming ; https://developers.google.com/ar/develop/unity-arf/geospatial/enable-android</aside>
+</section>

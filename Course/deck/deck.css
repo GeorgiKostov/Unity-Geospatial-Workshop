@@ -1,0 +1,133 @@
+/* Putting it on the map 2026 — shared look (matches "Gamification & The Dark Arts") */
+:root {
+  --bg: #14151F;
+  --bg2: #1B1D2B;
+  --statement: #1A1530;
+  --card: #222538;
+  --line: #33374D;
+  --text: #F1EEE6;
+  --muted: #B8BBCC;
+  --amber: #F2B33D;
+  --violet: #A493FF;
+  --paper: #F1EEE6;
+  --ink: #14151F;
+}
+
+body { font-family: 'DM Sans', Arial, sans-serif; color: #F1EEE6; }
+
+section {
+  background: #14151F;
+  color: #F1EEE6;
+  font-family: 'DM Sans', Arial, sans-serif;
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+section.alt { background: #1B1D2B; }
+section.has-source { padding: 128px 128px 160px; }
+
+/* Cover and statement (section opener) slides */
+section.cover { justify-content: center; gap: 32px; padding: 128px 128px 160px; }
+section.statement { background: #1A1530; justify-content: center; gap: 40px; }
+
+/* Type scale: 120 / 72 / 44 / 32 / 24 */
+h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1.05; letter-spacing: -2px; color: #F1EEE6; }
+h2 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1.1; color: #F1EEE6; }
+h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.2; color: #F1EEE6; }
+p { font-size: 32px; line-height: 1.4; color: #F1EEE6; }
+li { font-size: 32px; line-height: 1.4; color: #F1EEE6; }
+
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.3; color: #F2B33D; letter-spacing: 4px; text-transform: uppercase; }
+.eyebrow.violet { color: #A493FF; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.lede { font-size: 32px; line-height: 1.4; color: #B8BBCC; }
+.big { font-size: 44px; line-height: 1.3; color: #F1EEE6; width: 1300px; }
+.muted { color: #B8BBCC; }
+.accent { color: #F2B33D; }
+.accent2 { color: #A493FF; }
+h1.violet, h2.violet { color: #A493FF; }
+h1.amber, h2.amber { color: #F2B33D; }
+
+/* Layout helpers */
+.row { display: flex; flex-direction: row; gap: 32px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+
+/* Cards */
+.card { background: #222538; border: 1px solid #33374D; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.card.amber { border: 1px solid #F2B33D; }
+.card.violet { border: 1px solid #A493FF; }
+.card.dashed { background: #1B1D2B; border: 1px dashed #33374D; }
+.card .label { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #B8BBCC; letter-spacing: 2px; text-transform: uppercase; }
+.card .body { font-size: 28px; line-height: 1.4; color: #B8BBCC; }
+.label { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #B8BBCC; letter-spacing: 2px; text-transform: uppercase; }
+.small { font-size: 28px; line-height: 1.4; color: #B8BBCC; }
+
+/* Check rows: <div class="check"><x-icon name="Check"></x-icon><p>…</p></div> */
+.check { display: flex; flex-direction: row; gap: 20px; align-items: center; }
+.check x-icon { color: #F2B33D; width: 32px; height: 32px; }
+.check.violet x-icon { color: #A493FF; }
+.icon { color: #F2B33D; width: 48px; height: 48px; }
+.icon.violet { color: #A493FF; }
+
+/* Pills and status tags */
+.pills { display: flex; flex-direction: row; gap: 12px; flex-wrap: wrap; }
+.pill { font-size: 24px; line-height: 1.3; color: #F1EEE6; background: #222538; border: 1px solid #33374D; border-radius: 999px; padding: 12px 24px; }
+.pill.amber { border: 1px solid #F2B33D; }
+.pill.violet { border: 1px solid #A493FF; }
+.tag-live { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #14151F; background: #F2B33D; border-radius: 999px; padding: 8px 20px; }
+.tag-dead { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #14151F; background: #A493FF; border-radius: 999px; padding: 8px 20px; }
+.tag-new { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #F2B33D; background: #14151F; border: 1px solid #F2B33D; border-radius: 999px; padding: 8px 20px; }
+
+/* Big numbers */
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1; color: #F2B33D; }
+.num.violet { color: #A493FF; }
+.numlabel { font-size: 28px; line-height: 1.3; color: #B8BBCC; }
+
+/* Images */
+.photo { border-radius: 20px; object-fit: cover; }
+.frame { background: #F1EEE6; border-radius: 20px; padding: 24px; display: flex; align-items: center; justify-content: center; }
+.frame.dark { background: #222538; border: 1px solid #33374D; }
+.shot { object-fit: contain; }
+.caption { font-size: 24px; line-height: 1.3; color: #B8BBCC; }
+
+/* Tables */
+table { font-family: 'DM Sans', Arial, sans-serif; font-size: 26px; color: #F1EEE6; width: 100%; }
+th { text-align: left; color: #F2B33D; font-weight: 700; }
+td { text-align: left; }
+thead, tr.headrow { background: #222538; }
+
+/* Footer source line (use with section.has-source) */
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; line-height: 1.3; color: #B8BBCC; }
+
+/* Quote */
+.quote { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; line-height: 1.3; color: #F1EEE6; border-left: 6px solid #F2B33D; padding-left: 40px; }
+
+/* ---------- Motion (plays on arrival; the plain rules above are the finished look) ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.9); } }
+@keyframes slidein { from { opacity: 0; transform: translateX(-48px); } }
+@keyframes ken { from { transform: scale(1.08); } }
+@keyframes glow { from { box-shadow: 0 0 0 0 rgba(242, 179, 61, 0.6); } to { box-shadow: 0 0 0 24px rgba(242, 179, 61, 0); } }
+@keyframes dim { from { opacity: 1; filter: grayscale(0); } }
+
+/* Stagger: set style="--i:0", "--i:1" … on siblings */
+.rise { animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.fade { animation: fadein 800ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+.pop { animation: pop 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.slidein { animation: slidein 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+/* Slow zoom-out on a photo; put on the <img> inside a box with overflow:hidden */
+.ken { animation: ken 6s ease-out both; }
+/* Graveyard: a card that fades to grey on arrival */
+.rip { opacity: 0.55; filter: grayscale(1); animation: dim 1200ms ease-in both; animation-delay: calc(400ms + var(--i, 0) * 150ms); }
+/* One amber pulse around a highlighted card */
+.pulse { animation: glow 1400ms ease-out 2 both; animation-delay: 600ms; }
+
+/* Click-to-reveal steps for the speaker */
+.fragment { opacity: 0; transform: translateY(16px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
+.fragment.visible { opacity: 1; transform: translateY(0); }

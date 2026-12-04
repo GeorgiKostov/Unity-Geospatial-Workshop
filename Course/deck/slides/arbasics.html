@@ -1,0 +1,11 @@
+<section id="arbasics" class="has-source" data-transition="fade">
+<div class="head"><p class="eyebrow">How it works · 3 of 8</p><h2>AR basics: stay put in the room</h2><p class="lede">Three features every AR app is built on.</p></div>
+<div class="grid3">
+<div class="card rise" style="--i:0"><img class="photo" src="/_blob/ea723559356b0f36c664899e9824c3f7" alt="Person walking around a virtual sofa, motion tracking illustration" width="474" height="202" style="width:474px;height:202px"><h3>Motion tracking</h3><p class="body">SLAM: camera features plus IMU data give the camera pose, so the virtual camera matches the real one.</p></div>
+<div class="card rise" style="--i:1"><img class="photo" src="/_blob/6d908f8c1f28ac62ce741aee8dc3a8ef" alt="Phone placing a virtual object on a detected table plane" width="474" height="202" style="width:474px;height:202px"><h3>Plane detection</h3><p class="body">Clusters of feature points become floors, tables and walls. Smooth white walls are hard.</p></div>
+<div class="card dashed rise" style="--i:2;justify-content:center"><x-icon name="Link" class="icon"></x-icon><h3>Anchors</h3><p class="body">Fixed points the content is pinned to, so it stays locked to the world as the user moves. Next: anchors on the Earth itself.</p></div>
+</div>
+<p class="source">Source: Google ARCore documentation; last year’s lecture notes</p>
+<aside>This is the foundation that AR Foundation exposes in Unity, backed by ARCore on Android and ARKit on iOS. Motion tracking (SLAM) merges camera feature points with IMU data to estimate the camera pose continuously. Environmental understanding groups feature points into planes with boundaries, so you can place a virtual object on a table; it needs texture, so a blank white wall fails. Anchors are the glue: a pose the system keeps updating so content stays fixed to the real world. Local anchors drift over distance and time, which is why the next slides add global positioning. Mention augmented images (reference pictures such as posters) as a fourth, optional tool.
+Source: https://developers.google.com/ar/develop</aside>
+</section>

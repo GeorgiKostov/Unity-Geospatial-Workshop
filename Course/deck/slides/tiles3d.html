@@ -1,0 +1,18 @@
+<section id="tiles3d" class="has-source" data-transition="fade">
+<div class="head"><p class="eyebrow">How it works · 7 of 8</p><h2>Google Photorealistic 3D Tiles</h2><p class="lede">The whole Earth as a streamed 3D model. Cesium renders it in Unity.</p></div>
+<div class="row" style="gap:32px">
+<div class="col grow">
+<div class="card violet pulse rise" style="--i:0"><div class="row" style="gap:16px;align-items:center"><x-icon name="Warning" class="icon violet"></x-icon><h3>Not for us: blocked in the EEA</h3></div><p class="body">Projects with an EEA billing address, created or modified after 8 Jul 2025, get HTTP 403. That includes Austria.</p></div>
+<div class="card rise" style="--i:1"><p class="label">What Google suggests instead</p><p class="body">3D Maps on Android and iOS.</p></div>
+<div class="pills rise" style="--i:2"><p class="pill amber">Cesium for Unity</p><p class="pill">Navigation</p><p class="pill">Map styling</p></div>
+</div>
+<div class="col" style="width:640px">
+<div class="rise" style="--i:1;overflow:hidden;border-radius:20px;width:640px;height:268px"><img class="photo ken" src="/_blob/beb383b324316ced9947ed9a41f7ab37" alt="Animated 3D city street with a virtual billboard" width="640" height="294" style="width:640px;height:268px"></div>
+<div class="rise" style="--i:2;overflow:hidden;border-radius:20px;width:640px;height:268px"><img class="photo" src="/_blob/9047dde3a939c9eb16119a53cb0609be" alt="Photorealistic 3D aerial view of houses and gardens" width="640" height="294" style="width:640px;height:268px"></div>
+</div>
+</div>
+<p class="source">Source: developers.google.com/maps/comms/eea/map-tiles</p>
+<aside>Photorealistic 3D Tiles are Google’s photogrammetry of cities, streamed in the open 3D Tiles format; in Unity you load them with Cesium for Unity. Last year we showed this as a great option. This year there is a big caveat, and it affects us directly: Google’s EEA page says the Map Tiles API returns HTTP 403 for projects whose billing address is in the European Economic Area and that were created or modified after 8 July 2025. Austria is in the EEA, so a student project with an Austrian billing address will not work. Google points to 3D Maps on Android and iOS as the alternative. For class: lecturer demo only, or Mapbox 3D / your own data. Pricing as reported by a secondary summary: 1,000 free root-tileset requests a month, then about $6 per 1,000; check the live page.
+Video: https://youtu.be/udoSz_UBUdc
+Sources: https://developers.google.com/maps/comms/eea/map-tiles ; https://developers.google.com/maps/billing-and-pricing/pricing</aside>
+</section>

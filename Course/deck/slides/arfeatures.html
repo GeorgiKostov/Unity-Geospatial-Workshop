@@ -1,0 +1,12 @@
+<section id="arfeatures" class="has-source" data-transition="fade">
+<div class="head"><p class="eyebrow">How it works · 4 of 8</p><h2>AR that understands the scene</h2><p class="lede">Depth, light, geometry and meaning.</p></div>
+<div class="grid4">
+<div class="col rise" style="--i:0;gap:12px"><img class="photo" src="/_blob/a965cddc481b96e2a6305d5c47e377af" alt="Depth map next to the camera view of an office" width="398" height="330" style="width:398px;height:330px"><h3>Depth, occlusion</h3><p class="caption">Virtual objects hide behind real ones.</p></div>
+<div class="col rise" style="--i:1;gap:12px"><img class="photo" src="/_blob/0befaf6c3ad9f011bff7ea0919113504" alt="Virtual rocket lit to match a sunny terrace" width="398" height="330" style="width:398px;height:330px"><h3>Light estimation</h3><p class="caption">Shadows and colour match the room.</p></div>
+<div class="col rise" style="--i:2;gap:12px"><img class="photo" src="/_blob/44097857512bf99e617eadb0d0c3789c" alt="Animated live mesh of a corridor with a bouncing ball" width="398" height="330" style="width:398px;height:330px"><h3>Meshing</h3><p class="caption">A live 3D mesh lets a ball bounce off walls.</p></div>
+<div class="col rise" style="--i:3;gap:12px"><img class="photo" src="/_blob/a4c64a929a44ea2dd7e85d877cf8f76e" alt="Scene semantics labelling sky, trees and ground per pixel" width="398" height="330" style="width:398px;height:330px"><h3>Semantics</h3><p class="caption">Every pixel labelled: sky, building, road, person.</p></div>
+</div>
+<p class="source">Source: Google ARCore and Niantic ARDK documentation; last year’s lecture notes</p>
+<aside>Part two of the AR toolbox. Depth: the phone estimates distance per pixel; write it into the z-buffer and virtual content is occluded correctly. Light estimation: average intensity and colour correction per frame so a virtual object does not look pasted on. Meshing: depth plus tracking build a continuously updated 3D mesh; physics objects collide with it. Semantics: a class label and confidence for every pixel (sky, building, tree, road, person) and prevalence queries such as “how much of the image is sky?”. Outdoors this matters for location games: sky detection, ground detection, occlusion behind buildings. Last year we also showed Shared AR (up to 10 players, VPS colocalisation); that came from Lightship ARDK, now Niantic Spatial SDK.
+Video (Shared AR): https://youtu.be/dO1NpT2SSX4</aside>
+</section>

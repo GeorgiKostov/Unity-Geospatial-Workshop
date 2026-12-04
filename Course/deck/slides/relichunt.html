@@ -1,0 +1,44 @@
+<section id="relichunt" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Build it · 1 of 4</p>
+<h2>Mini-project: Relic Hunt</h2>
+<p class="lede">Walk to real places. The relic appears when you get close.</p>
+</div>
+<div class="row">
+<div class="col grow">
+<div class="card rise" style="--i:0">
+<p class="label">The brief</p>
+<div class="check"><x-icon name="Check"></x-icon><p class="small">3 relics at real coordinates, within 300 m of the start</p></div>
+<div class="check"><x-icon name="Check"></x-icon><p class="small">An arrow and distance guide the player</p></div>
+<div class="check"><x-icon name="Check"></x-icon><p class="small">Within 30 m the relic appears in AR</p></div>
+<div class="check"><x-icon name="Check"></x-icon><p class="small">Tap within 8 m to collect: sound and story text</p></div>
+</div>
+<div class="card amber rise" style="--i:1">
+<p class="label">What you hand in</p>
+<div class="pills">
+<p class="pill amber">Build running on a phone</p>
+<p class="pill amber">1-page accuracy log</p>
+<p class="pill amber">2-min demo video</p>
+</div>
+</div>
+</div>
+<div class="frame dark pop" style="--i:2;position:relative;width:560px;height:560px;padding:0">
+<svg aria-label="Concentric rings around a relic showing the 30 metre reveal and 8 metre collect distances" width="560" height="560" viewBox="0 0 560 560">
+<circle cx="280" cy="280" r="250" fill="none" stroke="#33374D" stroke-width="3" stroke-dasharray="6 12"/>
+<circle cx="280" cy="280" r="160" fill="#F2B33D" opacity="0.1" stroke="#F2B33D" stroke-width="3"/>
+<circle cx="280" cy="280" r="70" fill="#F2B33D" opacity="0.25" stroke="#F2B33D" stroke-width="3"/>
+<path d="M280 244 l24 36 l-24 36 l-24 -36 z" fill="#F2B33D"/>
+<circle cx="90" cy="450" r="14" fill="#F1EEE6"/>
+<path d="M90 450 C 150 420, 190 440, 230 400" stroke="#F1EEE6" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" fill="none"/>
+</svg>
+<p class="caption" style="position:absolute;left:24px;top:20px;width:240px">Over 30 m: hidden</p>
+<p class="caption accent" style="position:absolute;right:24px;top:96px;width:200px;text-align:right">30 m: reveal</p>
+<p class="caption accent" style="position:absolute;left:350px;top:318px;width:190px">8 m: collect</p>
+</div>
+</div>
+<aside>The mini-project, called Relic Hunt. Each group places three virtual relics, using their own 3D models, at real coordinates around campus within 300 m of the meeting point. A player starts at a fixed point and sees a direction arrow and a distance. Within 30 m the relic fades into AR; within 8 m a tap collects it, which triggers a sound and a story text.
+
+Must-haves: data-driven POIs in a JSON file, an IGeoProvider abstraction, a debug overlay that shows the accuracy, and it works with the mock provider in the Editor. Stretch goals: a Geospatial anchor with terrain altitude on Android, a mini-map with Cesium or Mapbox, a scoreboard.
+
+Hand in: a build that runs on a phone, a one-page measurement log (accuracy at each POI), and a two-minute demo video. The thresholds (hidden over 30 m, fade in under 30 m, interactable under 8 m) are the proposal from the research report; tune them in the field.</aside>
+</section>
