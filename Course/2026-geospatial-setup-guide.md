@@ -147,6 +147,8 @@ If you picked URP, open your *Universal Renderer Data* asset → **Add Renderer 
 
 Do this once per course. The lecturer owns the project and students use one shared key.
 
+> **Status WS 2026 (done 2026-12-04):** project **Spatial Computing WS2026** (`spatial-computing-ws2026`) exists, the ARCore API is enabled (no billing prompt appeared), and the key **"GeoMonsters ARCore WS2026"** is restricted to the ARCore API, with no application restriction. Get the key from *APIs & Services → Credentials → Show key*. It is not in this repo.
+
 1. Open the [Google Cloud console](https://console.cloud.google.com/) → *New project*, e.g. `spatial-computing-ws2026`.
 2. *APIs & Services → Library* → search **ARCore API** → **Enable**.
 3. *APIs & Services → Credentials → Create credentials → API key*.
