@@ -1,0 +1,432 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geo Monsters Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: the deck's dark world as a long reading page; one column, cards only where a thing is its own object. */
+:root {
+  --bg: #14151F;
+  --bg2: #1B1D2B;
+  --card: #222538;
+  --line: #33374D;
+  --text: #F1EEE6;
+  --muted: #B8BBCC;
+  --amber: #F2B33D;
+  --violet: #A493FF;
+  --ink: #14151F;
+  --good: #7FD88A;
+  --display: 'Space Grotesk', Arial, sans-serif;
+  --body: 'DM Sans', Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--body);
+  font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.05; letter-spacing: -1px; }
+h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.1; }
+h3 { font-size: 22px; line-height: 1.25; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--amber); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+code { font-family: var(--mono); font-size: 0.88em; color: var(--amber); background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+pre { margin: 0; overflow-x: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+pre code { background: none; border: 0; padding: 0; color: var(--text); font-size: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); }
+.eyebrow.violet { color: var(--violet); }
+.lede { font-size: 20px; color: var(--muted); }
+.muted { color: var(--muted); }
+.head { display: flex; flex-direction: column; gap: 12px; }
+section { display: flex; flex-direction: column; gap: 28px; }
+
+/* Hero */
+.hero { padding-top: 72px; display: flex; flex-direction: column; gap: 20px; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { font-size: 14px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+.pill.amber { border-color: var(--amber); }
+.pill.violet { border-color: var(--violet); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 14px; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--amber); }
+
+/* The one idea */
+.idea { font-family: var(--display); font-size: clamp(22px, 3vw, 30px); line-height: 1.35; border-left: 5px solid var(--amber); padding-left: 24px; max-width: 32em; }
+
+/* Concept grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card.amber { border-color: var(--amber); }
+.card.violet { border-color: var(--violet); }
+.card .label { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.card p { color: var(--muted); }
+.card p strong { color: var(--text); }
+
+/* Tap pipeline */
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.flow .step { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+.flow .step b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--violet); font-weight: 600; }
+.flow .arrow { color: var(--amber); font-family: var(--mono); }
+
+/* Tabs */
+.tabs { display: flex; flex-direction: column; gap: 18px; }
+.tab { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; }
+.tab.core { border-color: var(--amber); }
+.tab header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; }
+.tab header h3 { font-size: 26px; }
+.tab header .q { color: var(--muted); font-size: 18px; flex: 1 1 220px; }
+.tag { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.tag.core { background: var(--amber); color: var(--ink); }
+.tag.show { border: 1px solid var(--violet); color: var(--violet); }
+.tag.extra { border: 1px dashed var(--muted); color: var(--muted); }
+.tab .part { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tab .part .label { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.tab .what { grid-column: 1 / -1; }
+.tab ol, .tab ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.tab li::marker { color: var(--amber); font-family: var(--mono); }
+.tab .code { grid-column: 1 / -1; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+.btn { font-family: var(--mono); font-size: 0.85em; color: var(--text); border: 1px solid var(--line); background: var(--bg2); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+
+/* Remember list: a real ranked list, so numbered */
+.remember { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.remember li { counter-increment: r; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 18px 64px; position: relative; min-width: 0; }
+.remember li::before { content: counter(r); position: absolute; left: 18px; top: 10px; font-family: var(--display); font-size: 34px; font-weight: 700; color: var(--amber); }
+
+/* Setup steps: a real sequence, so numbered */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: flex; flex-direction: column; gap: 0; }
+.steps > li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.steps > li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); color: var(--amber); font-size: 15px; padding-top: 2px; }
+.steps > li > div { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.steps strong { font-family: var(--display); font-size: 19px; }
+
+/* Tables */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 560px; }
+th { text-align: left; color: var(--amber); font-weight: 700; background: var(--card); font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { color: var(--text); font-weight: 500; }
+td { color: var(--muted); }
+.ok { color: var(--good); font-weight: 700; }
+.warn { color: var(--amber); font-weight: 700; }
+
+.note { background: var(--bg2); border: 1px dashed var(--line); border-radius: 14px; padding: 18px 20px; color: var(--muted); }
+.note strong { color: var(--text); }
+footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-direction: column; gap: 6px; }
+
+@media (max-width: 640px) {
+  .tab { grid-template-columns: 1fr; padding: 20px; }
+  .steps > li { grid-template-columns: 34px 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * { animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+}
+</style>
+
+<main>
+
+<header class="hero">
+  <p class="eyebrow" style="--i:0">Putting it on the map 2026 · Field guide</p>
+  <h1 style="--i:1">Geo Monsters Field Guide</h1>
+  <p class="lede" style="--i:2">Every ARCore Geospatial feature in the demo app, explained simply, plus how to set it up from zero. Read it next to the app on your phone.</p>
+  <div class="meta" style="--i:3">
+    <span class="pill amber">Unity 6000.5.4f1</span>
+    <span class="pill">AR Foundation 6.7.1</span>
+    <span class="pill">ARCore Extensions 1.57.0</span>
+    <span class="pill violet">Android 10+</span>
+  </div>
+  <nav class="toc" style="--i:4" aria-label="Contents">
+    <a href="#idea">The one idea</a>
+    <a href="#concepts">Six concepts</a>
+    <a href="#tabs">The seven tabs</a>
+    <a href="#remember">Seven things to remember</a>
+    <a href="#run">Run the app</a>
+    <a href="#setup">Set up from zero</a>
+    <a href="#key">API key</a>
+    <a href="#trouble">Troubleshooting</a>
+    <a href="#status">What works</a>
+  </nav>
+</header>
+
+<section id="idea">
+  <div class="head">
+    <p class="eyebrow">Start here</p>
+    <h2>The one idea</h2>
+  </div>
+  <p class="idea">GPS tells you roughly where you are. The camera plus Google's Street View data tells ARCore exactly where you are and where you're looking.</p>
+  <p>Once the phone knows that, you can put a Unity object at a real latitude and longitude, and it stays there while you walk around it.</p>
+</section>
+
+<section id="concepts">
+  <div class="head">
+    <p class="eyebrow">Vocabulary</p>
+    <h2>Six concepts</h2>
+  </div>
+  <div class="grid">
+    <div class="card"><p class="label">GPS vs VPS</p><p><strong>GPS</strong>: satellites, roughly 5–20 m off. <strong>VPS</strong> (Visual Positioning System) matches the camera image against Street View and gets to about 1–5 m outdoors.</p></div>
+    <div class="card"><p class="label">Accuracy</p><p>Every pose (position plus facing direction) comes with an error estimate: horizontal and vertical in metres, heading in degrees. <strong>Read it before you trust a position.</strong></p></div>
+    <div class="card"><p class="label">Heading</p><p>The direction the camera faces, in degrees from north. With VPS it's good to a few degrees; a phone compass alone is much worse.</p></div>
+    <div class="card"><p class="label">Altitude</p><p>Metres above the WGS84 ellipsoid, a mathematical Earth shape, <strong>not above sea level</strong>. In Vienna that's roughly 45–50 m higher than map heights.</p></div>
+    <div class="card"><p class="label">Anchor</p><p>Pins a Unity object to the real world. <strong>WGS84</strong>: the exact altitude you give. <strong>Terrain</strong>: on the ground. <strong>Rooftop</strong>: on top of the building, or the ground if there's none.</p></div>
+    <div class="card"><p class="label">API key</p><p>Lets the app use Google's ARCore service. Missing or wrong key: <code>ErrorNotAuthorized</code>, and the app falls back to plain GPS.</p></div>
+  </div>
+  <div class="card violet">
+    <p class="label">Where does a tap end up?</p>
+    <div class="flow" aria-label="A tap becomes a saved coordinate in four steps">
+      <span class="step"><b>Tap</b>screen position</span><span class="arrow">→</span>
+      <span class="step"><b>Raycast</b>Streetscape mesh, else AR plane</span><span class="arrow">→</span>
+      <span class="step"><b>Convert</b><code>AREarthManager.Convert(pose)</code></span><span class="arrow">→</span>
+      <span class="step"><b>Save</b>lat, lng, altitude</span>
+    </div>
+    <p>A tap first hits something in Unity space. <code>Convert</code> turns that hit into a real coordinate. That coordinate is what we save, not the Unity object.</p>
+  </div>
+</section>
+
+<section id="tabs">
+  <div class="head">
+    <p class="eyebrow">The demo app</p>
+    <h2>The seven tabs</h2>
+    <p class="lede"><span class="tag core">CORE</span> we do it together in class. <span class="tag show">SHOW</span> the lecturer demos it. <span class="tag show">BACKUP</span> the rain plan. <span class="tag extra">EXTRA</span> try it at home.</p>
+  </div>
+
+  <div class="tabs">
+
+    <article class="tab core">
+      <header><h3>EARTH</h3><span class="q">Where am I, really?</span><span class="tag core">CORE</span></header>
+      <div class="part what"><p>A live readout of your Geospatial pose: position, altitude, heading, the error estimates, and how far plain GPS is off. A traffic light rates how good this position fix is.</p></div>
+      <div class="part"><p class="label">Try it</p><ol>
+        <li>Go outside. Point the phone at buildings across the street, not the ground.</li>
+        <li>Watch the horizontal error drop from GPS level (~10 m) to a metre or two.</li>
+        <li>Tap <span class="btn">CHECK VPS</span> to see whether Google has VPS coverage here.</li>
+      </ol></div>
+      <div class="part"><p class="label">Remember</p><ul>
+        <li>If any other tab says "no Geospatial fix", come here first.</li>
+        <li><code>ErrorNotAuthorized</code>: key missing, wrong, or ARCore API not enabled.</li>
+        <li><span class="btn">COPY</span> and <span class="btn">GOOGLE MAPS</span> help you check your position.</li>
+      </ul></div>
+      <p class="code">In code: <code>AREarthManager.CameraGeospatialPose</code> in <code>EarthMode.cs</code></p>
+    </article>
+
+    <article class="tab core">
+      <header><h3>PLACE</h3><span class="q">Put something at a real spot</span><span class="tag core">CORE</span></header>
+      <div class="part what"><p>Tap a building, the street or the floor to drop an anchor at that real-world spot. Anchors are saved and can be restored after a restart.</p></div>
+      <div class="part"><p class="label">Try it</p><ol>
+        <li>Wait for a Geospatial fix. Set the anchor button to <span class="btn">TERRAIN</span> and tap a landmark on the ground, like a lamp post or a bench.</li>
+        <li>Close the app, open it again, go to PLACE and tap <span class="btn">RESTORE</span>.</li>
+        <li>Does the anchor land on the same landmark? How far off is it?</li>
+      </ol></div>
+      <div class="part"><p class="label">Remember</p><ul>
+        <li>We save coordinates, not the anchor. RESTORE creates a new anchor from them.</li>
+        <li>The tap hits Streetscape geometry first, then AR planes.</li>
+      </ul></div>
+      <p class="code">In code: <code>AREarthManager.Convert(hitPose)</code>, then <code>ResolveAnchorOnTerrainAsync(...)</code> in <code>PlaceMode.cs</code></p>
+    </article>
+
+    <article class="tab">
+      <header><h3>MONSTERS</h3><span class="q">The game</span><span class="tag show">SHOW</span></header>
+      <div class="part what"><p>Monsters spawn at real coordinates around you. Find them on the OpenStreetMap map, switch to AR, tap to catch.</p></div>
+      <div class="part"><p class="label">Try it</p><ol>
+        <li>Find monsters on the map, then tap <span class="btn">AR VIEW</span>.</li>
+        <li>Look around and tap a monster to throw a ball.</li>
+        <li>Tap the anchor button to cycle <span class="btn">TERRAIN</span> → <span class="btn">ROOFTOP</span> → <span class="btn">WGS84</span> and see where the monsters stand now.</li>
+      </ol></div>
+      <div class="part"><p class="label">Remember</p><ul>
+        <li>Without a Geospatial fix, the nearest monster just appears 3 m in front of you.</li>
+        <li>The game uses Geospatial only when its error is under 20 m, otherwise GPS.</li>
+      </ul></div>
+      <p class="code">In code: <code>ResolveAnchorOnTerrainAsync(lat, lng, 0, eunRotation)</code> in <code>MonstersMode.cs</code></p>
+    </article>
+
+    <article class="tab">
+      <header><h3>STREETSCAPE</h3><span class="q">Google's 3D city</span><span class="tag show">SHOW</span></header>
+      <div class="part what"><p>Google's simplified building meshes (blue; purple for detailed buildings with roof shapes, called LOD2) and terrain (green) within about 100 m. Tap to paint them. <span class="btn">DEPTH</span> hides virtual objects behind real buildings.</p></div>
+      <div class="part"><p class="label">Try it</p><ol>
+        <li>Wait for tracking until meshes appear over the buildings.</li>
+        <li>Tap a building to put a paint splat on it.</li>
+        <li>Tap <span class="btn">DEPTH</span> so it reads DEPTH: ON, and walk so a splat goes behind a corner.</li>
+      </ol></div>
+      <div class="part"><p class="label">Remember</p><ul>
+        <li>The meshes come from Google's map data, not from your phone scanning.</li>
+        <li>Depth needs a phone that supports ARCore depth.</li>
+      </ul></div>
+      <p class="code">In code: <code>RaycastStreetscapeGeometry(screenPosition, ref hits)</code> in <code>StreetscapeMode.cs</code></p>
+    </article>
+
+    <article class="tab">
+      <header><h3>SEMANTICS</h3><span class="q">What is in the picture?</span><span class="tag show">SHOW</span></header>
+      <div class="part what"><p>An on-device ML model labels every camera pixel: sky, building, tree, road, sidewalk, person, vehicle, water and more.</p></div>
+      <div class="part"><p class="label">Try it</p><ol>
+        <li>Outdoors, open the tab. It first checks whether your phone supports it.</li>
+        <li>Point at a street and read the percentages.</li>
+        <li><span class="btn">OVERLAY</span> shows the colours; <span class="btn">FLIP</span> if they look upside down.</li>
+      </ol></div>
+      <div class="part"><p class="label">Remember</p><ul>
+        <li>Outdoor scenes only, and not every phone supports it.</li>
+        <li>Game idea: birds only in the sky, monsters only on sidewalks.</li>
+      </ul></div>
+      <p class="code">In code: <code>ARSemanticManager.GetSemanticLabelFraction(SemanticLabel.Sky)</code> in <code>SemanticsMode.cs</code></p>
+    </article>
+
+    <article class="tab">
+      <header><h3>RECORD</h3><span class="q">Take the outdoors inside</span><span class="tag show">BACKUP</span></header>
+      <div class="part what"><p>Saves the camera and motion sensors to an MP4 file, then replays it instead of the live camera.</p></div>
+      <div class="part"><p class="label">Try it</p><ol>
+        <li>Outside: <span class="btn">RECORD</span>, walk past some buildings, <span class="btn">STOP</span>.</li>
+        <li>Inside: <span class="btn">REPLAY LAST</span>, then switch to other tabs.</li>
+        <li><span class="btn">LIVE CAMERA</span> goes back to normal.</li>
+      </ol></div>
+      <div class="part"><p class="label">Remember</p><ul>
+        <li>Replays can track slightly differently each time.</li>
+        <li>Whether Geospatial works on a replay still needs testing. GPS in EARTH stays live.</li>
+      </ul></div>
+      <p class="code">In code: <code>ARRecordingManager.StartRecording(config)</code> in <code>RecordMode.cs</code></p>
+    </article>
+
+    <article class="tab">
+      <header><h3>CLOUD</h3><span class="q">Share an anchor between phones</span><span class="tag extra">EXTRA</span></header>
+      <div class="part what"><p>Place a cube, let ARCore learn the spot, upload it (HOST). Another phone downloads it by its id (RESOLVE). Works indoors, no Street View needed.</p></div>
+      <div class="part"><p class="label">Try it</p><ol>
+        <li>Tap the white grid to place a cube. Walk around it until quality says <b>Good</b>.</li>
+        <li><span class="btn">HOST</span>, then <span class="btn">COPY ID</span> and send it to a classmate.</li>
+        <li>They tap <span class="btn">PASTE ID</span>, look at the same spot and <span class="btn">RESOLVE</span>.</li>
+      </ol></div>
+      <div class="part"><p class="label">Remember</p><ul>
+        <li>Cloud Anchors use what the camera saw, not GPS or Street View.</li>
+        <li>With our API key an id lives 1 day. Up to 365 days needs keyless (OAuth) sign-in.</li>
+      </ul></div>
+      <p class="code">In code: <code>HostCloudAnchorAsync(anchor, 1)</code> / <code>ResolveCloudAnchorAsync(id)</code> in <code>CloudAnchorsMode.cs</code></p>
+    </article>
+
+  </div>
+  <p class="muted">The <span class="btn">i</span> button, top right in the app, opens a debug panel with the session, Earth and config state.</p>
+</section>
+
+<section id="remember">
+  <div class="head">
+    <p class="eyebrow">Take home</p>
+    <h2>Seven things to remember</h2>
+  </div>
+  <ol class="remember">
+    <li>Geospatial needs <strong>outdoors and buildings in view</strong>. Indoors you only get GPS.</li>
+    <li><strong>Read the error estimate</strong> before trusting a position: a few metres is good, 20 m is GPS.</li>
+    <li><strong>Altitude is above the ellipsoid</strong>, not sea level.</li>
+    <li>Pick the anchor for the height: <strong>Terrain</strong> for the ground, <strong>Rooftop</strong> for a roof, <strong>WGS84</strong> for an exact altitude.</li>
+    <li>A tap goes <strong>Unity space → Convert → lat/lng/alt</strong>. Save coordinates, not objects.</li>
+    <li><strong>Never commit an API key.</strong> Use the environment variable.</li>
+    <li><strong>Record once outside</strong>, debug inside.</li>
+  </ol>
+</section>
+
+<section id="run">
+  <div class="head">
+    <p class="eyebrow">Students</p>
+    <h2>Install and run the app</h2>
+  </div>
+  <ol class="steps">
+    <li><div><strong>Prepare the phone</strong><p>Android 10 or newer and on Google's <a href="https://developers.google.com/ar/devices">ARCore supported devices list</a>. Update <em>Google Play Services for AR</em> from the Play Store. Turn on developer mode and USB debugging.</p></div></li>
+    <li><div><strong>Install the APK</strong><p>Get <code>GeoMonsters.apk</code> from the lecturer, or build it yourself (below). Copy it to the phone and tap it to install. With <code>adb</code> on your PATH you can also run:</p><pre><code>adb install -r GeoMonsters.apk</code></pre></div></li>
+    <li><div><strong>Allow permissions</strong><p>Allow <strong>camera</strong> and <strong>precise location</strong>. If you denied one, allow it in Android settings and restart the app.</p></div></li>
+    <li><div><strong>Go outside</strong><p>Start in EARTH and wait for <span class="ok">Good</span> or <span class="ok">Excellent</span>. Then try the other tabs.</p></div></li>
+  </ol>
+  <div class="note"><strong>Editor test without a phone:</strong> press Play in Unity. A mock location puts you at Karlsplatz, Vienna: W/S walks, A/D moves sideways, Q/E turns. AR doesn't run in the editor, but the map, spawning and UI do.</div>
+</section>
+
+<section id="setup">
+  <div class="head">
+    <p class="eyebrow violet">Homework and building it yourself</p>
+    <h2>Set up from zero</h2>
+    <p class="lede">Build the demo yourself. The menu <em>Geo Monsters</em> in the editor automates every step after the packages; the manual route is in the <a href="https://github.com/GeorgiKostov/Unity-Geospatial-Workshop/blob/ws2026/Course/2026-geospatial-setup-guide.md">full setup guide</a>, Part B.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>What</th><th>Version or setting</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Unity</td><td>6000.5.4f1 with Android Build Support, OpenJDK, SDK and NDK</td><td>The version the demo was built with</td></tr>
+      <tr><td>AR Foundation + ARCore XR Plugin</td><td>6.7.1, both exactly the same</td><td>Camera, planes, anchors</td></tr>
+      <tr><td>ARCore Extensions</td><td>1.57.0, embedded in <code>Packages/</code></td><td>Geospatial. Patched so it compiles without the iOS module</td></tr>
+      <tr><td>Player settings</td><td>IL2CPP, ARM64, min API 29, OpenGLES3, Activity entry point</td><td>What ARCore expects</td></tr>
+      <tr><td>ARCore Extensions settings</td><td>Geospatial on, Cloud Anchors on, auth = API Key</td><td>Without Cloud Anchors on, the build fails</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="steps">
+    <li><div><strong>Get the project</strong><pre><code>git clone https://github.com/GeorgiKostov/SCLocationCourse.git
+git -C SCLocationCourse checkout ws2026</code></pre></div></li>
+    <li><div><strong>Open it</strong><p>Unity Hub → <em>Add</em> → <code>SCLocationCourse/GeospatialDemo</code> → open with 6000.5.4f1. The first import takes a few minutes.</p></div></li>
+    <li><div><strong>Switch to Android</strong><p><em>File → Build Profiles → Android → Switch Platform</em>.</p></div></li>
+    <li><div><strong>Set the API key</strong><p>See <a href="#key">API key</a> below. Without a key the app still runs, but only with GPS.</p></div></li>
+    <li><div><strong>Run the menu</strong><p><em>Geo Monsters → 1. Configure project settings</em>, then <em>2. Rebuild demo scene</em>, then <em>3. Build APK</em>. The APK lands in <code>GeospatialDemo/Builds/GeoMonsters.apk</code>.</p></div></li>
+  </ol>
+</section>
+
+<section id="key">
+  <div class="head">
+    <p class="eyebrow violet">Google Cloud</p>
+    <h2>The ARCore API key</h2>
+    <p class="lede">Done once per course by the lecturer. Students use one shared key, and it never goes into git: the repo is public.</p>
+  </div>
+  <ol class="steps">
+    <li><div><strong>Create a project</strong><p><a href="https://console.cloud.google.com/">Google Cloud console</a> → <em>New project</em>. For WS 2026 it exists: <code>spatial-computing-ws2026</code>.</p></div></li>
+    <li><div><strong>Enable the ARCore API</strong><p><em>APIs &amp; Services → Library → ARCore API → Enable</em>. No billing prompt appeared for us.</p></div></li>
+    <li><div><strong>Create and restrict the key</strong><p><em>Credentials → Create credentials → API key</em>, then <em>API restrictions → ARCore API</em> only. Delete the key after the semester.</p></div></li>
+    <li><div><strong>Hand it to Unity through an environment variable</strong><p>Windows PowerShell:</p><pre><code>[Environment]::SetEnvironmentVariable("GEOMONSTERS_ARCORE_API_KEY", "PASTE-KEY-HERE", "User")</code></pre><p>Menu step 1 reads it and writes it into the project settings; step 3 blanks it again after the build. So run 1 before every 3, and build with menu 3, not <em>Build And Run</em>, which leaves the key in the settings file. On macOS, <code>export</code> the variable in a terminal and start Unity Hub from that terminal.</p></div></li>
+  </ol>
+  <div class="note"><strong>Keyless (OAuth) instead of a key</strong> is more secure and lets Cloud Anchors live up to 365 days, but needs one OAuth client per signing key. With 20 student laptops that's 20 clients, so the class uses the key.</div>
+</section>
+
+<section id="trouble">
+  <div class="head">
+    <p class="eyebrow">When something doesn't work</p>
+    <h2>Troubleshooting</h2>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>You see</th><th>It means</th><th>Do this</th></tr></thead>
+    <tbody>
+      <tr><td>Earth: <code>ErrorNotAuthorized</code></td><td>No valid key in the build</td><td>Set <code>GEOMONSTERS_ARCORE_API_KEY</code>, run menu 1, rebuild</td></tr>
+      <tr><td>Tracking stays <code>None</code>, error 20 m+</td><td>Indoors, or only sky and ground in view</td><td>Go outside, point at buildings across the street</td></tr>
+      <tr><td>VPS: <code>Unavailable</code></td><td>No Street View coverage here</td><td>Try a bigger street; check Street View in Google Maps</td></tr>
+      <tr><td>Anchor floats or sinks</td><td>Wrong height reference</td><td>Use Terrain for things on the ground; compare with Rooftop</td></tr>
+      <tr><td>SEMANTICS: "not supported"</td><td>The phone has no Scene Semantics</td><td>Watch on a classmate's phone</td></tr>
+      <tr><td>Monster right in front of you</td><td>No Geospatial fix, fallback mode</td><td>On purpose: indoors the game still works</td></tr>
+      <tr><td>Black camera image</td><td>ARCore not ticked in XR Plug-in Management</td><td>Tick Google ARCore on the Android tab</td></tr>
+      <tr><td><code>UnityEditor.iOS</code> compile error</td><td>Known ARCore Extensions 1.57 bug</td><td>Use the embedded, patched package, or install iOS Build Support</td></tr>
+      <tr><td>Build fails: "AuthenticationModule isn't compatible"</td><td>Cloud Anchors off in project settings</td><td>Run menu 1, or tick Cloud Anchors in ARCore Extensions settings</td></tr>
+      <tr><td>Map stays grey</td><td>No internet, or the OSM tile server limits you</td><td>Check Wi-Fi; for a whole class, use your own tile server key</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="status">
+  <div class="head">
+    <p class="eyebrow">Status 4 Dec 2026</p>
+    <h2>What works, what's still open</h2>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>What</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Project compiles, APK builds with the key</td><td><span class="ok">Yes.</span> About 26 MB, key checked in the APK manifest</td></tr>
+      <tr><td>Tested on a phone</td><td><span class="warn">In progress.</span> First phone test running now</td></tr>
+      <tr><td>Billing account needed?</td><td><span class="warn">Open.</span> No prompt when enabling the API; confirm on the phone test</td></tr>
+      <tr><td>Semantics overlay orientation</td><td><span class="warn">Unverified.</span> FLIP fixes it if rotated</td></tr>
+      <tr><td>Geospatial during RECORD replay</td><td><span class="warn">Unverified.</span> Google doesn't say</td></tr>
+      <tr><td>Cloud Anchors</td><td>Ids live 1 day with an API key</td></tr>
+      <tr><td>Semantics, Depth</td><td>Only on supported phones</td></tr>
+      <tr><td>Geospatial Creator (place in the editor on 3D Tiles)</td><td><span class="warn">Blocked in Austria.</span> Google 3D Tiles return 403 for EEA-billed projects</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  <p>Spatial Computing, location-based block, WS 2026/27. Companion to the deck "Putting it on the map 2026".</p>
+  <p>Source in the course repo: <code>Course/</code> and <code>GeospatialDemo/</code>.</p>
+</footer>
+
+</main>

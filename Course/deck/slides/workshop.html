@@ -1,35 +1,31 @@
 <section id="workshop" data-transition="fade">
 <div class="head">
-<p class="eyebrow">Build it · 2 of 4</p>
-<h2>Workshop plan</h2>
+<p class="eyebrow">Build it · 2 of 5</p>
+<h2>Workshop plan: one 4–5 h block</h2>
 </div>
-<div class="card dashed rise" style="--i:0;flex-direction:row;align-items:center;gap:24px;padding:24px 32px">
-<p class="eyebrow" style="width:260px">Pre-flight · 45 min</p>
-<p class="small">Install the pinned Unity, clone the starter repo, build the empty scene to your own phone.</p>
+<div class="row">
+<div class="card amber slidein grow" style="--i:1;gap:12px;padding:24px 32px">
+<p class="label">2 · Hands-on: Geospatial · 90 min</p>
+<div class="check"><p class="eyebrow" style="width:110px">0′</p><p class="small">Pairs, tested phones, editor mock</p></div>
+<div class="check"><p class="eyebrow" style="width:110px">10′</p><p class="small">EARTH indoors: permissions, GPS, state</p></div>
+<div class="check"><p class="eyebrow" style="width:110px">20′</p><p class="small">Outside: CHECK VPS, point at buildings</p></div>
+<div class="check"><p class="eyebrow" style="width:110px">40′</p><p class="small">PLACE: Terrain anchor, restart, RESTORE</p></div>
+<div class="check"><p class="eyebrow" style="width:110px">60′</p><p class="small">Inside: change one line of code</p></div>
+<div class="check"><p class="eyebrow" style="width:110px">80′</p><p class="small">Report: source, accuracy, anchor</p></div>
 </div>
-<div class="grid2">
-<div class="card amber slidein" style="--i:1;gap:12px;padding:24px 32px">
-<p class="label">Session 1 · 3 h · indoors</p>
-<div class="check"><p class="eyebrow" style="width:96px">0:00</p><p class="small">Coordinates, heading, GPS vs VPS</p></div>
-<div class="check"><p class="eyebrow" style="width:96px">0:30</p><p class="small">Mock provider and debug map</p></div>
-<div class="check"><p class="eyebrow" style="width:96px">1:15</p><p class="small">Relics from JSON, distance reveal</p></div>
-<div class="check"><p class="eyebrow" style="width:96px">2:00</p><p class="small">Build to phones, fix problems</p></div>
-<div class="check"><p class="eyebrow" style="width:96px">2:45</p><p class="small">Plan the field day</p></div>
-</div>
-<div class="card violet slidein" style="--i:3;gap:12px;padding:24px 32px">
-<p class="label">Session 2 · 3 h · outdoors</p>
-<div class="check"><p class="eyebrow violet" style="width:96px">0:00</p><p class="small">Safety, consent, groups of 2–3</p></div>
-<div class="check"><p class="eyebrow violet" style="width:96px">0:20</p><p class="small">Walk, log accuracy, tune</p></div>
-<div class="check"><p class="eyebrow violet" style="width:96px">1:30</p><p class="small">Interaction: tap, score, story</p></div>
-<div class="check"><p class="eyebrow violet" style="width:96px">2:15</p><p class="small">Swap phones, playtest</p></div>
-<div class="check"><p class="eyebrow violet" style="width:96px">2:45</p><p class="small">Debrief: GPS vs VPS error table</p></div>
+<div class="col" style="width:680px;gap:16px">
+<div class="card dashed rise" style="--i:0;padding:20px 28px;gap:6px"><p class="label">Before · homework</p><p class="small">Unity 6000.5.4f1 + Android, clone ws2026, Scaniverse, USB debugging</p></div>
+<div class="card rise" style="--i:2;padding:20px 28px;gap:6px"><p class="label">1 · Lecture · 75 min</p><p class="small">This deck, shortened</p></div>
+<div class="card violet rise" style="--i:3;padding:20px 28px;gap:6px"><p class="label">3 · Scan and splat · 45 min</p><p class="small">Scaniverse → SuperSplat → Unity</p></div>
+<div class="card rise" style="--i:4;padding:20px 28px;gap:6px"><p class="label">4 · Wrap-up · 15–30 min</p><p class="small">Show-and-tell, demos we didn’t build</p></div>
+<p class="tag-new" style="align-self:flex-start">Rain or no VPS? RECORD → REPLAY LAST</p>
 </div>
 </div>
-<aside>Format: a 45-minute pre-flight plus two three-hour sessions. If only one slot is available, run Session 1 indoors with the mock provider and make Session 2 a homework field test.
+<aside>One block of 4 to 5 hours. Homework before class: install Unity 6000.5.4f1 with the Android module, clone the ws2026 branch, install Scaniverse, and turn on USB debugging. Builds are the biggest time sink, so they go before the block.
 
-Pre-flight, a week before: students install the pinned Unity version, clone the starter repo (an AR Foundation scene, the IGeoProvider interface with mock, device GPS and Geospatial providers, a POI JSON file and a UI) and build the empty scene to their own phone. iPhone owners need a Mac and a free Apple ID, or pair with someone who has one.
+Lecture, 75 minutes: this deck, shortened. Then the 90-minute Geospatial hands-on with the demo app. Pairs share tested phones. 10 minutes editor mock; 10 minutes EARTH indoors; 20 minutes outside at a façade we tested before, CHECK VPS and note the error before and after pointing at buildings; 20 minutes PLACE with one Terrain anchor on a ground landmark, restart, RESTORE and compare; 20 minutes inside changing one line of code (a spawn coordinate in MonstersMode, the Terrain offset in PlaceMode, or the 20 m gate in GeoLocationService); 10 minutes where each pair reports their position source, one accuracy reading and what happened to their anchor.
 
-Session 1, indoors: concepts (WGS84, haversine, local tangent frame, compass error, about 5 m and 5 degrees with VPS per Google), mock provider, relics from JSON with distance-based reveal, first phone builds.
+Fallback: if it rains or nothing tracks after five minutes, the lecturer replays a recording from before with RECORD and REPLAY LAST, plus a screen capture of a good run.
 
-Session 2, outdoors: safety briefing and the consent screen Google requires for Geospatial, walking the POIs while logging GPS accuracy, Android groups comparing the Geospatial provider, interaction, a cross-team playtest, and a debrief with a measured error table. Tie it back to Part 7: safety, accuracy, privacy.</aside>
+Then 45 minutes scan and splat, and a wrap-up with show-and-tell. Relic Hunt is the follow-up project if there is more time.</aside>
 </section>

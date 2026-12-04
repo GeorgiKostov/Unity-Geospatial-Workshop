@@ -4,6 +4,7 @@
 |---|---|
 | [2026-ws-semester-plan.md](2026-ws-semester-plan.md) | Semester plan: stack decision, schedule, splat unit, repo to-dos, lecturer checklist |
 | [2026-geospatial-setup-guide.md](2026-geospatial-setup-guide.md) | Step-by-step: ARCore Geospatial in Unity, Google Cloud key, build the Geo Monsters APK, Android XR outlook |
+| [2026-geospatial-guide.html](2026-geospatial-guide.html) | Field guide page in the deck style: every tab, setup from zero, API key, troubleshooting, status. Published as a private claude.ai artifact |
 | [2026-geospatial-student-guide.md](2026-geospatial-student-guide.md) | For students: the one idea, six concepts, each demo tab in plain words, seven things to remember, troubleshooting |
 | [../GeospatialDemo/](../GeospatialDemo/) | The Geo Monsters showcase app: 7 tabs for every ARCore Geospatial/Extensions feature (Unity 6000.5.4f1) |
 | [2026-framework-comparison.md](2026-framework-comparison.md) | Every framework: version, Unity support, survival and course-fit rating, who dies next |

@@ -33,7 +33,7 @@ Course angle: **spatial computing**, not web maps. Geospatial tech, location-bas
 |---|---|---|
 | **Pre-work** (homework, before class) | – | Install Unity 6000.5.4f1 with the Android module. Clone the `ws2026` starter. Install Scaniverse on the phone. Enable developer mode and USB debugging. |
 | **1. Lecture** | 75 min | Deck "Putting it on the map 2026", shortened: past (10), the great split + graveyard (10), how positioning works: GPS, VPS, geospatial (20), Unity workflow today (15), splats + future (15), plus 5 min to introduce the hands-on. |
-| **2. Hands-on: Geospatial** | 90 min | Open the starter. Mock provider in the editor, then a phone build. Place one object at a lat/long chosen on campus (Mock → GPS → Geospatial). Walk outside and check that it lands. |
+| **2. Hands-on: Geospatial** | 90 min | Pairs on pre-tested phones with the Geo Monsters app: editor mock, EARTH inside and out, one PLACE Terrain anchor restored after a restart, one code change, short reports. Details below. |
 | **3. Hands-on: Scan and splat** | 45 min | Scan a corner with Scaniverse, export SPZ, drop it into the desktop splat scene, place one game object in it. |
 | **4. Wrap-up** | 15–30 min | Show-and-tell, demos of what we didn't build (Niantic meshing/VPS, Cesium globe + splat tileset, Mapbox map screen), and the "who dies next" slide. |
 
@@ -52,7 +52,7 @@ Total 3:45–4:00 plus breaks, which fits 4–5 hours with room for build proble
 
 Fallback: bad weather or no tracking after 5 minutes → RECORD → REPLAY LAST on the lecturer's phone (recorded beforehand; Geospatial on replay still to be tested), plus a screen capture of a good run.
 
-**If there's more time** (a follow-up project): **Relic Hunt**. Place 3–5 relics at real locations, show them on proximity, collect them in AR, optionally with a Mapbox minimap. Not part of the core 4–5 hours.
+**If there's more time** (a follow-up project): **Relic Hunt**. Place 3 relics at real locations, show them on proximity, collect them in AR, optionally with a Mapbox minimap. Not part of the core 4–5 hours.
 
 **Cut compared with last year:** Niantic samples, SharedAR, NavMesh and the VPS Workshop as hands-on.
 

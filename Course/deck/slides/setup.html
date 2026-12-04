@@ -1,35 +1,36 @@
 <section id="setup" class="has-source" data-transition="fade">
 <div class="head">
-<p class="eyebrow">Build it · 3 of 4</p>
-<h2>Setup checklist</h2>
+<p class="eyebrow">Build it · 3 of 5</p>
+<h2>Setup checklist: Android first</h2>
 </div>
 <div class="grid2">
 <div class="card amber rise" style="--i:0;gap:12px;padding:24px 32px">
 <p class="label">Android first</p>
-<div class="check"><x-icon name="Check"></x-icon><p class="small">Unity 6.3 LTS, one pinned patch</p></div>
+<div class="check"><x-icon name="Check"></x-icon><p class="small">Unity 6000.5.4f1, the version the demo uses</p></div>
 <div class="check"><x-icon name="Check"></x-icon><p class="small">AR Foundation 6 and ARCore XR Plugin</p></div>
-<div class="check"><x-icon name="Check"></x-icon><p class="small">ARCore Extensions, added by git URL</p></div>
-<div class="check"><x-icon name="Check"></x-icon><p class="small">Google Cloud project with an ARCore API key</p></div>
-<p class="tag-new" style="align-self:flex-start">Billing or card? Check before class</p>
+<div class="check"><x-icon name="Check"></x-icon><p class="small">ARCore Extensions 1.57.0, embedded and patched in the demo</p></div>
+<div class="check"><x-icon name="Check"></x-icon><p class="small">ARCore API key from an environment variable, never in git</p></div>
+<p class="tag-new" style="align-self:flex-start">No billing prompt so far · confirm on a phone</p>
 </div>
 <div class="card violet rise" style="--i:1;gap:12px;padding:24px 32px">
 <p class="label">iPhone and fallback</p>
 <div class="check violet"><x-icon name="Check"></x-icon><p class="small">Mac with Xcode, free Apple account (7-day profile)</p></div>
 <div class="check violet"><x-icon name="Check"></x-icon><p class="small">Geospatial on iOS may crash: use GPS and compass</p></div>
 <div class="check violet"><x-icon name="Check"></x-icon><p class="small">No accounts or cards needed for GPS</p></div>
+<p class="label">Three position sources, both platforms</p>
 <div class="pills">
 <p class="pill violet">Mock</p><p class="pill violet">GPS + compass</p><p class="pill violet">Geospatial</p>
 </div>
 </div>
 </div>
 <div class="card dashed rise" style="--i:2;padding:20px 32px;gap:8px">
-<p class="label">Package Manager, add from git URL</p>
-<p class="small accent">github.com/google-ar/arcore-unity-extensions.git#arf6</p>
+<p class="label">Shortcut: the demo project</p>
+<p class="small accent">Menu Geo Monsters → 1. Configure · 2. Rebuild scene · 3. Build APK</p>
 </div>
-<p class="source">Source: Google ARCore and Apple developer docs; arcore-ios-sdk issue 125 (Sep 2026). Billing: UNVERIFIED.</p>
-<aside>The setup checklist for the workshop, verified from the research. Main stack: Unity 6.3 LTS, AR Foundation 6, ARCore Extensions (version 1.57.0 at the time of writing) added from the arf6 branch by git URL, ideally pinned from a release tarball so everyone has the same version. The lecturer creates one Google Cloud project, enables the ARCore API and creates one restricted API key that goes into the starter project.
+<p class="source">Source: Google ARCore and Apple developer docs; arcore-ios-sdk issue 125 (Sep 2026). Our setup, 4 Dec 2026. Billing: no prompt, phone test pending.</p>
+<aside>The setup checklist for the workshop, verified from the research. Main stack: Unity 6000.5.4f1, AR Foundation 6.7.1, ARCore Extensions 1.57.0 from the arf6 branch, embedded in the demo project so everyone has the same version. Done on 4 Dec 2026: Google Cloud project spatial-computing-ws2026, ARCore API enabled (no billing prompt appeared), one key restricted to the ARCore API. The key goes in through the environment variable GEOMONSTERS_ARCORE_API_KEY and the Geo Monsters menu, because the repo is public: never commit it. The full steps are in the field guide next to this deck.
 
-UNVERIFIED, test before class: whether the ARCore API needs a billing account or a credit card; the exact AR Foundation patch; whether Unity’s bundled Android SDK includes API 37, which ARCore Extensions 1.56 and later target.
+Still to test on a phone: that Geospatial authorises without a billing account. The bundled Android SDK (API 36) was enough to build.
 
 iOS: needs a Mac and Xcode. A free Apple account allows running on your own device with a 7-day profile and a limit of 3 apps. There is a reported crash class with Geospatial on Unity 6 and Xcode 26 (arcore-ios-sdk issue 125), so iPhone students use the GPS and compass provider unless the lecturer’s test passes.
 

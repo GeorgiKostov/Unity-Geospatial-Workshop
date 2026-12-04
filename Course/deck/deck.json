@@ -14,7 +14,7 @@
     "unity", "stack", "toolstatus", "nsdk", "arcore", "cesium", "mapbox", "othertools", "decide",
     "practices", "safety", "density", "accuracy", "privacy",
     "future", "lgm", "scandata", "glasses", "aiworld", "regulation",
-    "buildit", "relichunt", "workshop", "setup", "play", "takeaways", "qa"
+    "buildit", "showcase", "workshop", "setup", "relichunt", "play", "takeaways", "qa"
   ],
   "sections": {
     "s1": {"description": "Press start: who I am and the location-based projects I have worked on.", "start": "cover"},
@@ -25,7 +25,7 @@
     "s6": {"description": "The Unity workflow today: the stack, the status of every SDK and how to choose.", "start": "unity"},
     "s7": {"description": "Best practices: safety, content density, accuracy, battery, spoofing and privacy.", "start": "practices"},
     "s8": {"description": "Where it is all going: geospatial models, scan data, glasses, spatial AI and regulation.", "start": "future"},
-    "s9": {"description": "Build it: the Relic Hunt workshop, setup, apps to try and takeaways.", "start": "buildit"}
+    "s9": {"description": "Build it: the Geo Monsters demo app, the workshop block, setup, the Relic Hunt follow-up, apps to try and takeaways.", "start": "buildit"}
   },
   "faces": {
     "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"},

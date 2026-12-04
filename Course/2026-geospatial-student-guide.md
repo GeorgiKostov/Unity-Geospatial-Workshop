@@ -16,8 +16,8 @@ Once the phone knows that, you can put a Unity object at a real latitude and lon
 
 | Concept | In one line |
 |---|---|
-| **GPS vs VPS** | GPS: satellites, roughly 5–20 m off. VPS (Visual Positioning System): matches the camera image against Street View and gets to about 1 m outdoors. |
-| **Accuracy** | Every pose comes with an error estimate: horizontal and vertical in metres, heading in degrees. Read it before you trust a position. |
+| **GPS vs VPS** | GPS: satellites, roughly 5–20 m off. VPS (Visual Positioning System): matches the camera image against Street View and gets to about 1–5 m outdoors. |
+| **Accuracy** | Every pose (position plus facing direction) comes with an error estimate: horizontal and vertical in metres, heading in degrees. Read it before you trust a position. |
 | **Heading** | The direction the camera faces, in degrees from north. With VPS it's good to a few degrees; a phone compass alone is much worse. |
 | **Altitude** | Metres above the WGS84 ellipsoid (a mathematical Earth shape), **not** above sea level. In Vienna that's roughly 45–50 m higher than map heights. |
 | **Anchor** | Pins a Unity object to the real world. **WGS84** = exact altitude you give. **Terrain** = on the ground. **Rooftop** = on top of the building (or the ground if there's none). |
@@ -29,10 +29,10 @@ Once the phone knows that, you can put a Unity object at a real latitude and lon
 
 ## The seven tabs
 
-Core = we do it together in class. Show = the lecturer demos it. Extra = try it at home.
+Core = we do it together in class. Show = the lecturer demos it. Backup = the rain plan. Extra = try it at home.
 
 ### EARTH: where am I, really? (Core)
-- **What it is:** A live readout of your Geospatial pose: position, altitude, heading, the error estimates, and how far plain GPS is off.
+- **What it is:** A live readout of your Geospatial pose: position, altitude, heading, the error estimates, and how far plain GPS is off. A traffic light rates how good this position fix is.
 - **Try it:**
   1. Go outside. Point the phone at buildings across the street, not the ground.
   2. Watch the horizontal error drop from GPS level (~10 m) to a metre or two.
@@ -40,12 +40,13 @@ Core = we do it together in class. Show = the lecturer demos it. Extra = try it 
 - **Remember:**
   - If any other tab says "no Geospatial fix", come here first.
   - `ErrorNotAuthorized` = key missing, wrong, or ARCore API not enabled.
+  - **COPY** and **GOOGLE MAPS** help you check your position.
 - **In code:** `AREarthManager.CameraGeospatialPose` (in `EarthMode.cs`)
 
 ### PLACE: put something at a real spot (Core)
 - **What it is:** Tap a building, the street or the floor to drop an anchor at that real-world spot. Anchors are saved and can be restored after a restart.
 - **Try it:**
-  1. Wait for a Geospatial fix. Pick **TERRAIN** and tap a landmark on the ground (a lamp post, a bench).
+  1. Wait for a Geospatial fix. Set the anchor button to **TERRAIN** and tap a landmark on the ground (a lamp post, a bench).
   2. Close the app, open it again, go to **PLACE** and tap **RESTORE**.
   3. Does the anchor land on the same landmark? How far off is it?
 - **Remember:**
@@ -53,23 +54,23 @@ Core = we do it together in class. Show = the lecturer demos it. Extra = try it 
   - The tap hits Streetscape geometry first, then AR planes.
 - **In code:** `AREarthManager.Convert(hitPose)`, then `ResolveAnchorOnTerrainAsync(...)` (in `PlaceMode.cs`)
 
-### MONSTERS: the game (Show, then play)
+### MONSTERS: the game (Show)
 - **What it is:** Monsters spawn at real coordinates around you. Find them on the OpenStreetMap map, switch to AR, tap to catch.
 - **Try it:**
   1. Find monsters on the map, then tap **AR VIEW**.
   2. Look around and tap a monster to throw a ball.
-  3. Tap **TERRAIN / ROOFTOP / WGS84** and see where the monsters stand now.
+  3. Tap the anchor button to cycle **TERRAIN → ROOFTOP → WGS84** and see where the monsters stand now.
 - **Remember:**
   - Without a Geospatial fix, the nearest monster just appears 3 m in front of you.
   - The game only uses Geospatial when its error is under 20 m, otherwise GPS.
 - **In code:** `ResolveAnchorOnTerrainAsync(lat, lng, 0, eunRotation)` (in `MonstersMode.cs`)
 
 ### STREETSCAPE: Google's 3D city (Show)
-- **What it is:** Google's simplified building (blue, purple for LOD2) and terrain (green) meshes within about 100 m. Tap to paint them. **DEPTH** hides virtual objects behind real buildings.
+- **What it is:** Google's simplified building (blue; purple for detailed buildings with roof shapes, called LOD2) and terrain (green) meshes within about 100 m. Tap to paint them. **DEPTH** hides virtual objects behind real buildings.
 - **Try it:**
   1. Wait for tracking until meshes appear over the buildings.
   2. Tap a building to put a paint splat on it.
-  3. Turn **DEPTH: ON** and walk so a splat goes behind a corner.
+  3. Tap **DEPTH** so it reads DEPTH: ON, and walk so a splat goes behind a corner.
 - **Remember:**
   - The meshes come from Google's map data, not from your phone scanning.
   - Depth needs a phone that supports ARCore depth.
@@ -86,7 +87,7 @@ Core = we do it together in class. Show = the lecturer demos it. Extra = try it 
   - Game idea: birds only in the sky, monsters only on sidewalks.
 - **In code:** `ARSemanticManager.GetSemanticLabelFraction(SemanticLabel.Sky)` (in `SemanticsMode.cs`)
 
-### RECORD: take the outdoors inside (Show; lecturer's backup)
+### RECORD: take the outdoors inside (Backup)
 - **What it is:** Saves the camera and motion sensors to an MP4 file, then replays it instead of the live camera.
 - **Try it:**
   1. Outside: **RECORD**, walk past some buildings, **STOP**.
@@ -125,11 +126,13 @@ Core = we do it together in class. Show = the lecturer demos it. Extra = try it 
 ## Install and run
 
 1. On the phone: Android 10 or newer, *Google Play Services for AR* up to date, developer mode + USB debugging on.
-2. Install the APK: `adb install -r GeoMonsters.apk`, or copy it to the phone and open it.
+2. Get `GeoMonsters.apk` from the lecturer (or build it, see the setup guide). Copy it to the phone and tap it to install. With `adb` on your PATH: `adb install -r GeoMonsters.apk`.
 3. Allow **camera** and **precise location**. If you denied one, allow it in Android settings and restart the app.
 4. Go outside, start in **EARTH**, and wait for "Good" or "Excellent".
 
 The **i** button (top right) opens a debug panel with the session, Earth and config state.
+
+**Editor test without a phone:** press Play in Unity. A mock location puts you at Karlsplatz, Vienna: W/S walks, A/D moves sideways, Q/E turns. AR does not run in the editor, but the map, spawning and UI do.
 
 ## When something doesn't work
 
