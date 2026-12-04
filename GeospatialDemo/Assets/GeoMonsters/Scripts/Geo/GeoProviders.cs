@@ -124,6 +124,10 @@ namespace GeoMonsters.Geo
         public float HorizontalAccuracy => (float)earthManager.CameraGeospatialPose.HorizontalAccuracy;
         public float YawAccuracy => (float)earthManager.CameraGeospatialPose.OrientationYawAccuracy;
         public double Altitude => earthManager.CameraGeospatialPose.Altitude;
+        public float VerticalAccuracy => (float)earthManager.CameraGeospatialPose.VerticalAccuracy;
+
+        /// <summary>The raw camera pose: lat, lng, altitude, EUN rotation and all accuracies.</summary>
+        public GeospatialPose Pose => earthManager.CameraGeospatialPose;
         public EarthState EarthState => earthManager != null ? earthManager.EarthState : EarthState.ErrorInternal;
         public TrackingState TrackingState => earthManager != null ? earthManager.EarthTrackingState : TrackingState.None;
     }

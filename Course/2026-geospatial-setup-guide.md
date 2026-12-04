@@ -134,9 +134,10 @@ If you picked URP, open your *Universal Renderer Data* asset → **Add Renderer 
 1. Delete the default *Main Camera*.
 2. *GameObject → XR → AR Session*.
 3. *GameObject → XR → XR Origin (Mobile AR)*. This creates the camera with `ARCameraManager`, `ARCameraBackground` and a `TrackedPoseDriver`. Set the camera's **Far Clip Plane to 1000**, because monsters can be about 80 m away.
-4. On **XR Origin**, *Add Component*: `AR Anchor Manager`, `AR Earth Manager`, `AR Streetscape Geometry Manager`.
-5. *GameObject → Create Empty* named **ARCore Extensions**, then *Add Component → ARCore Extensions*. Drag in **Session** (AR Session), **Origin** (XR Origin), **Camera Manager** (the Main Camera) and **ARCore Extensions Config** (the asset from B8).
-6. Copy `GeospatialDemo/Assets/GeoMonsters/Scripts` into your project. Create an empty **Game** object with `GeoLocationService`, `GameUI`, `StreetscapeVisualizer` and `GameController`, and fill in their fields: earth manager, anchor manager, session, camera, streetscape manager, and one material each for monster, building and terrain.
+4. On **XR Origin**, *Add Component*: `AR Anchor Manager`, `AR Raycast Manager`, `AR Plane Manager`, `AR Earth Manager`, `AR Streetscape Geometry Manager`. On the Main Camera add `AR Occlusion Manager` (disabled; the STREETSCAPE tab turns it on).
+5. *GameObject → Create Empty* named **ARCore Extensions**, then *Add Component → ARCore Extensions*, `AR Semantic Manager`, `AR Recording Manager` and `AR Playback Manager`. Drag in **Session** (AR Session), **Origin** (XR Origin), **Camera Manager** (the Main Camera) and **ARCore Extensions Config** (the asset from B8).
+6. Copy `GeospatialDemo/Assets/GeoMonsters/Scripts` and `Shaders` into your project. Create an empty **Showcase** object with `GeoLocationService`, `ShowcaseUI`, `StreetscapeVisualizer`, `ShowcaseContext`, `ShowcaseApp`, then the tabs in order: `MonstersMode`, `EarthMode`, `PlaceMode`, `StreetscapeMode`, `SemanticsMode`, `CloudAnchorsMode`, `RecordMode`. Fill in `ShowcaseContext` (every manager above, plus a base material and a material with the `GeoMonsters/SemanticOverlay` shader). This is exactly what *Geo Monsters → 2. Rebuild demo scene* does in code.
+7. For the CLOUD tab: *Project Settings → XR Plug-in Management → ARCore Extensions → Cloud Anchors* on, and **Cloud Anchor Mode = Enabled** in the config asset. Without the project setting the build fails with "AuthenticationModule isn't compatible with the ARCoreExtensionsConfig".
 
 ### B10. Build
 *File → Build Profiles → Android → Build And Run*.
@@ -158,7 +159,7 @@ Do this once per course. The lecturer owns the project and students use one shar
    ```powershell
    [Environment]::SetEnvironmentVariable("GEOMONSTERS_ARCORE_API_KEY", "PASTE-KEY-HERE", "User")
    ```
-   Menu *Geo Monsters → 3. Build APK* reads it, injects it, and blanks the key in the settings file again after the build.
+   Menu *Geo Monsters → 1. Configure project settings* reads it and injects it; *3. Build APK* blanks the key in the settings file again after the build, so run 1 before every 3 (or use the batch command, which does both). If Unity Hub was already running when you set the variable, the script still finds it: it also reads your stored Windows user variables.
 
 **Keyless (the more secure alternative):** set *Android Authentication Strategy = Keyless*, then in Cloud create *Credentials → OAuth client ID → Android* with the package name and the SHA-1 of the signing key. Get the SHA-1 with:
 ```powershell
@@ -177,9 +178,14 @@ Assets/GeoMonsters/
   Scripts/Geo/GeoLocationService.cs   picks the best provider every frame; VPS check
   Scripts/Map/SlippyMapView.cs        OpenStreetMap raster tiles in a UI panel
   Scripts/Game/Monster.cs             monster data + procedural monster model
-  Scripts/Game/GameController.cs      spawn, map/AR switch, geospatial anchors, catching
   Scripts/Game/StreetscapeVisualizer.cs  shows Google's building/terrain meshes
-  Scripts/UI/GameUI.cs                whole HUD built from code
+  Scripts/UI/ShowcaseUI.cs            whole HUD built from code: tabs, card, buttons, map
+  Scripts/Showcase/ShowcaseApp.cs     switches tabs, routes taps, status + debug panel
+  Scripts/Showcase/ShowcaseContext.cs every AR manager in one place
+  Scripts/Showcase/DemoMode.cs        base class of a tab: Enter / Tick / OnTap / Exit
+  Scripts/Showcase/Modes/*.cs         one file per tab (Monsters, Earth, Place, Streetscape,
+                                      Semantics, CloudAnchors, Record)
+  Shaders/SemanticOverlay.shader      colours the Scene Semantics label image
   Editor/GeoMonstersSetup.cs          menu: configure, rebuild scene, build APK
 ```
 
@@ -190,7 +196,9 @@ Assets/GeoMonsters/
 
 The game only ever sees `IGeoProvider`. When an SDK dies (and they do, see the graveyard slide), you replace one class.
 
-**In AR (`GameController`):**
+What each tab shows, in plain words: [2026-geospatial-student-guide.md](2026-geospatial-student-guide.md).
+
+**In AR (`MonstersMode`):**
 - **With a Geospatial fix,** every monster within 80 m gets an anchor of the selected type (`ResolveAnchorOnTerrainAsync`, `ResolveAnchorOnRooftopAsync` or `AddAnchor`). The monster model is parented to the anchor, so it stays at its real coordinate while you walk.
 - **Without a fix** (indoors, no key, no VPS), the nearest monster is placed 3 m in front of you. This is a classic "encounter" mode, so the demo works anywhere.
 - **Tap** a monster to throw a ball at it. The monster shrinks and is caught.
@@ -245,7 +253,7 @@ Sources: `Course/research/2026-12-04-sonnet-geospatial-setup-androidxr.md` and `
 
 ## 🎯 Student exercises (pick one, 30–60 minutes)
 
-1. **Campus spawns:** add 3 fixed coordinates in *GameController → Fixed Spawns* (copy them from Google Maps with a right-click), so everybody hunts the same monsters.
+1. **Campus spawns:** add 3 fixed coordinates in *MonstersMode → Fixed Spawns* (copy them from Google Maps with a right-click), so everybody hunts the same monsters.
 2. **Rooftop boss:** one big monster that always uses a rooftop anchor on the main building.
 3. **Hide and seek:** turn Streetscape meshes into invisible occluders (a depth-only material) so monsters disappear behind real buildings.
 4. **Fair catching:** catch only works within 15 m and when `HorizontalAccuracy < 5 m`. Discuss what that means for players in Street-View-less areas.

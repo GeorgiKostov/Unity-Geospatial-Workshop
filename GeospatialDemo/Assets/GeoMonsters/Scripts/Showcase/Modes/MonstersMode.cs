@@ -1,15 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Text;
+using GeoMonsters.Game;
 using GeoMonsters.Geo;
 using GeoMonsters.UI;
 using Google.XR.ARCoreExtensions;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using UnityEngine.XR.ARFoundation;
-using UnityEngine.XR.ARSubsystems;
 
-namespace GeoMonsters.Game
+namespace GeoMonsters.Showcase
 {
     /// <summary>How a monster is pinned to the real world in AR.</summary>
     public enum AnchorMode
@@ -20,20 +19,11 @@ namespace GeoMonsters.Game
     }
 
     /// <summary>
-    /// The "Pokémon-like" loop: walk on the map, monsters spawn around you,
-    /// switch to AR, see them standing at their real-world coordinates, tap to catch.
+    /// The game: walk on the map, monsters spawn around you, switch to AR,
+    /// see them standing at their real-world coordinates, tap to catch.
     /// </summary>
-    public class GameController : MonoBehaviour
+    public class MonstersMode : DemoMode
     {
-        [Header("References")]
-        [SerializeField] private GeoLocationService geo;
-        [SerializeField] private GameUI ui;
-        [SerializeField] private ARAnchorManager anchorManager;
-        [SerializeField] private ARSession arSession;
-        [SerializeField] private Camera arCamera;
-        [SerializeField] private StreetscapeVisualizer streetscape;
-        [SerializeField] private Material monsterMaterial;
-
         [Header("Spawning")]
         [SerializeField] private int spawnCount = 6;
         [SerializeField] private float spawnMinDistance = 15f;
@@ -51,36 +41,54 @@ namespace GeoMonsters.Game
         private bool spawned;
         private int caughtCount;
         private Monster fallbackMonster;
+        private Text viewButton;
+        private Text anchorButton;
 
-        private void Start()
+        public override string TabName => "MONSTERS";
+
+        public override string Description =>
+            "The game: monsters spawn at real lat/lng around you. Find them on the OSM map, switch to AR and tap to catch. " +
+            "Uses Geospatial anchors (Terrain / Rooftop / WGS84); without a Geospatial fix the nearest one appears in front of you.";
+
+        public override void Enter()
         {
-            ui.Build();
-            ui.ModeButtonPressed += ToggleMode;
-            ui.AnchorButtonPressed += CycleAnchorMode;
-            ui.StreetscapeButtonPressed += ToggleStreetscape;
-            ui.RespawnButtonPressed += Respawn;
-            ui.SetMapMode(true);
-            ui.ShowMessage("Walk around to find monsters!\nThen switch to AR VIEW.", 5f);
+            Text[] labels = UI.SetActions(
+                new ActionSpec(isMapMode ? "AR VIEW" : "MAP", ToggleView, ShowcaseUI.Red),
+                new ActionSpec("RESPAWN", Respawn, ShowcaseUI.Gray),
+                new ActionSpec($"{anchorMode}".ToUpper(), CycleAnchorMode));
+            viewButton = labels[0];
+            anchorButton = labels[2];
+            ApplyView();
+            SetMonstersVisible(true);
+            if (isMapMode) UI.ShowMessage("Walk around to find monsters!\nThen switch to AR VIEW.", 4f);
         }
 
-        private void Update()
+        public override void Exit()
         {
-            IGeoProvider location = geo.Current;
-            if (location != null && !spawned)
-            {
-                SpawnAround(location.Position);
-            }
+            SetMonstersVisible(false);
+        }
+
+        public override void Tick()
+        {
+            IGeoProvider location = Ctx.Geo.Current;
+            if (location != null && !spawned) SpawnAround(location.Position);
 
             if (isMapMode) UpdateMap(location);
             else UpdateAr(location);
 
-            HandleTap();
-            UpdateTexts(location);
+            int remaining = 0;
+            foreach (Monster monster in monsters) if (!monster.Caught) remaining++;
+            Monster closest = Closest(location);
+            string nearest = closest == null
+                ? "All caught! Press RESPAWN."
+                : $"Nearest: <b>{closest.Species.Name}</b> {GeoMath.DistanceMeters(location.Position, closest.Position):F0} m, {closest.AnchorInfo}";
+            UI.SetCard($"Caught <b>{caughtCount}</b>   Left <b>{remaining}</b>   Anchor: {anchorMode}\n{nearest}");
         }
+
+        public override string DebugInfo => $"Monsters: {monsters.Count}, anchor mode {anchorMode}";
 
         // ---------------- Spawning ----------------
 
-        /// <summary>Creates monsters at random spots around a position (plus the fixed spots).</summary>
         private void SpawnAround(GeoCoordinate center)
         {
             ClearMonsters();
@@ -98,14 +106,14 @@ namespace GeoMonsters.Game
         {
             var species = MonsterSpecies.All[Random.Range(0, MonsterSpecies.All.Length)];
             var monster = new Monster { Id = monsters.Count, Species = species, Position = position };
-            monster.MapMarker = ui.CreateMapMarker(species.Name, species.Color);
+            monster.MapMarker = UI.CreateMapMarker(species.Name, species.Color);
             monsters.Add(monster);
         }
 
         private void Respawn()
         {
             spawned = false;
-            ui.ShowMessage("New monsters appeared around you!");
+            UI.ShowMessage("New monsters appeared around you!");
         }
 
         private void ClearMonsters()
@@ -115,21 +123,27 @@ namespace GeoMonsters.Game
             fallbackMonster = null;
         }
 
-        // ---------------- Map mode ----------------
+        private void SetMonstersVisible(bool visible)
+        {
+            foreach (Monster monster in monsters)
+                if (monster.ArObject != null) monster.ArObject.SetActive(visible);
+        }
+
+        // ---------------- Map view ----------------
 
         private void UpdateMap(IGeoProvider location)
         {
             if (location == null) return;
-            ui.Map.SetCenter(location.Position);
-            ui.PlayerMarker.localRotation = Quaternion.Euler(0, 0, -location.HeadingDegrees);
+            UI.Map.SetCenter(location.Position);
+            UI.PlayerMarker.localRotation = Quaternion.Euler(0, 0, -location.HeadingDegrees);
             foreach (Monster monster in monsters)
             {
                 if (monster.MapMarker == null) continue;
-                monster.MapMarker.anchoredPosition = ui.Map.ToMapPosition(monster.Position);
+                monster.MapMarker.anchoredPosition = UI.Map.ToMapPosition(monster.Position);
             }
         }
 
-        // ---------------- AR mode ----------------
+        // ---------------- AR view ----------------
 
         /// <summary>
         /// With Geospatial: every nearby monster gets a real geospatial anchor.
@@ -138,7 +152,7 @@ namespace GeoMonsters.Game
         private void UpdateAr(IGeoProvider location)
         {
             if (location == null) return;
-            if (geo.IsGeospatial)
+            if (Ctx.Geo.IsGeospatial)
             {
                 foreach (Monster monster in monsters)
                 {
@@ -161,6 +175,7 @@ namespace GeoMonsters.Game
             double lat = monster.Position.Latitude;
             double lng = monster.Position.Longitude;
             Quaternion eunRotation = Quaternion.identity; // the visual turns to face the camera anyway
+            ARAnchorManager anchorManager = Ctx.AnchorManager;
 
             switch (anchorMode)
             {
@@ -184,7 +199,7 @@ namespace GeoMonsters.Game
                 }
                 default:
                 {
-                    double altitude = geo.Geospatial.Altitude - 1.5; // roughly the ground under the phone
+                    double altitude = Ctx.Geo.Geospatial.Altitude - 1.5; // roughly the ground under the phone
                     anchor = anchorManager.AddAnchor(lat, lng, altitude, eunRotation);
                     monster.AnchorInfo = anchor != null ? "WGS84: ok" : "WGS84: failed";
                     break;
@@ -194,48 +209,37 @@ namespace GeoMonsters.Game
             monster.Resolving = false;
             if (anchor == null || monster.Caught) yield break;
             monster.Anchor = anchor;
-            MonsterVisual visual = MonsterVisual.Create(monster.Species, monsterMaterial, monster.Species.Name);
+            MonsterVisual visual = MonsterVisual.Create(monster.Species, Ctx.BaseMaterial, monster.Species.Name);
             visual.transform.SetParent(anchor.transform, false);
             monster.ArObject = visual.gameObject;
+            monster.ArObject.SetActive(!isMapMode);
         }
 
-        /// <summary>Fallback "encounter": no geospatial tracking, so just put it 3 m ahead on the floor.</summary>
+        /// <summary>Fallback encounter: no geospatial tracking, so put the nearest monster 3 m ahead on the floor.</summary>
         private void PlaceNearestInFront(GeoCoordinate here)
         {
-            Monster nearest = null;
-            double best = double.MaxValue;
-            foreach (Monster monster in monsters)
-            {
-                if (monster.Caught) continue;
-                double d = GeoMath.DistanceMeters(here, monster.Position);
-                if (d < best)
-                {
-                    best = d;
-                    nearest = monster;
-                }
-            }
-            if (nearest == null || arSession == null || ARSession.state < ARSessionState.SessionTracking) return;
+            Monster nearest = Closest(Ctx.Geo.Current);
+            if (nearest == null || ARSession.state < ARSessionState.SessionTracking) return;
 
-            Vector3 forward = arCamera.transform.forward;
+            Transform cam = Ctx.ArCamera.transform;
+            Vector3 forward = cam.forward;
             forward.y = 0;
             if (forward.sqrMagnitude < 0.01f) return;
-            Vector3 position = arCamera.transform.position + forward.normalized * 3f + Vector3.down * 1.3f;
-            MonsterVisual visual = MonsterVisual.Create(nearest.Species, monsterMaterial, nearest.Species.Name);
-            visual.transform.position = position;
+            MonsterVisual visual = MonsterVisual.Create(nearest.Species, Ctx.BaseMaterial, nearest.Species.Name);
+            visual.transform.position = cam.position + forward.normalized * 3f + Vector3.down * 1.3f;
             nearest.ArObject = visual.gameObject;
-            nearest.AnchorInfo = "fallback: in front of you (no geospatial)";
+            nearest.AnchorInfo = "fallback: in front of you";
             fallbackMonster = nearest;
-            ui.ShowMessage($"A wild {nearest.Species.Name} appeared!\n(fallback placement, no Geospatial fix)");
+            UI.ShowMessage($"A wild {nearest.Species.Name} appeared!\n(fallback placement, no Geospatial fix)");
         }
 
         // ---------------- Catching ----------------
 
-        private void HandleTap()
+        public override void OnTap(Vector2 screenPosition)
         {
-            if (isMapMode || !Input.GetMouseButtonDown(0)) return;
-            if (IsPointerOverUi()) return;
-            Ray ray = arCamera.ScreenPointToRay(Input.mousePosition);
-            if (!Physics.Raycast(ray, out RaycastHit hit, 200f)) return;
+            if (isMapMode) return;
+            Ray ray = Ctx.ArCamera.ScreenPointToRay(screenPosition);
+            if (!Physics.Raycast(ray, out RaycastHit hit, 300f)) return;
             foreach (Monster monster in monsters)
             {
                 if (monster.ArObject != null && hit.collider.gameObject == monster.ArObject && !monster.Caught)
@@ -246,23 +250,13 @@ namespace GeoMonsters.Game
             }
         }
 
-        private static bool IsPointerOverUi()
-        {
-            if (EventSystem.current == null) return false;
-            if (Input.touchCount > 0) return EventSystem.current.IsPointerOverGameObject(Input.GetTouch(0).fingerId);
-            return EventSystem.current.IsPointerOverGameObject();
-        }
-
         /// <summary>Throws a ball in an arc, then the monster shrinks into it.</summary>
         private IEnumerator ThrowAndCatch(Monster monster)
         {
             monster.Caught = true;
-            GameObject ball = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            Destroy(ball.GetComponent<Collider>());
-            ball.transform.localScale = Vector3.one * 0.15f;
-            ball.GetComponent<Renderer>().sharedMaterial = new Material(monsterMaterial) { color = Color.red };
-
-            Vector3 start = arCamera.transform.position + arCamera.transform.forward * 0.3f + Vector3.down * 0.2f;
+            GameObject ball = CreatePrimitive(PrimitiveType.Sphere, Color.red, Vector3.one * 0.15f);
+            Transform cam = Ctx.ArCamera.transform;
+            Vector3 start = cam.position + cam.forward * 0.3f + Vector3.down * 0.2f;
             Vector3 target = monster.ArObject.transform.position + Vector3.up * monster.Species.Size * 0.6f;
             const float flightTime = 0.6f;
             for (float t = 0; t < flightTime; t += Time.deltaTime)
@@ -282,7 +276,7 @@ namespace GeoMonsters.Game
             Destroy(ball);
             RemoveFromWorld(monster);
             caughtCount++;
-            ui.ShowMessage($"Gotcha! {monster.Species.Name} was caught!");
+            UI.ShowMessage($"Gotcha! {monster.Species.Name} was caught!");
         }
 
         private static void RemoveFromWorld(Monster monster)
@@ -297,22 +291,29 @@ namespace GeoMonsters.Game
 
         // ---------------- Buttons ----------------
 
-        private void ToggleMode()
+        private void ToggleView()
         {
             isMapMode = !isMapMode;
-            ui.SetMapMode(isMapMode);
+            ApplyView();
             if (!isMapMode)
             {
-                ui.ShowMessage(geo.IsGeospatial
+                UI.ShowMessage(Ctx.Geo.IsGeospatial
                     ? "Look around: monsters stand at their real coordinates."
                     : "No Geospatial fix yet.\nPoint the camera at buildings and streets.", 4f);
             }
         }
 
+        private void ApplyView()
+        {
+            UI.ShowMap(isMapMode);
+            viewButton.text = isMapMode ? "AR VIEW" : "MAP";
+            SetMonstersVisible(!isMapMode);
+        }
+
         private void CycleAnchorMode()
         {
             anchorMode = (AnchorMode)(((int)anchorMode + 1) % 3);
-            ui.AnchorButtonText.text = $"ANCHOR: {anchorMode.ToString().ToUpper()}";
+            anchorButton.text = anchorMode.ToString().ToUpper();
             // Re-place every monster with the new anchor type
             foreach (Monster monster in monsters)
             {
@@ -323,38 +324,6 @@ namespace GeoMonsters.Game
                 monster.Anchor = null;
             }
             fallbackMonster = null;
-        }
-
-        private void ToggleStreetscape()
-        {
-            streetscape.Visible = !streetscape.Visible;
-            ui.StreetscapeButtonText.text = streetscape.Visible ? "BUILDINGS: ON" : "BUILDINGS: OFF";
-        }
-
-        // ---------------- HUD text ----------------
-
-        private void UpdateTexts(IGeoProvider location)
-        {
-            int remaining = 0;
-            foreach (Monster monster in monsters) if (!monster.Caught) remaining++;
-            ui.TitleText.text = $"GEO MONSTERS   caught {caughtCount}   left {remaining}";
-            ui.StatusText.text = location == null
-                ? "Waiting for location..."
-                : $"{location.Name}   ±{location.HorizontalAccuracy:F1} m   heading {location.HeadingDegrees:F0}°";
-
-            var sb = new StringBuilder();
-            GeospatialGeoProvider g = geo.Geospatial;
-            sb.AppendLine($"Location permission: {geo.PermissionStatus}   AR session: {ARSession.state}");
-            sb.AppendLine($"Earth: {g.EarthState} / {g.TrackingState}   VPS here: {geo.VpsStatus}");
-            if (g.HasFix)
-                sb.AppendLine($"Geospatial ±{g.HorizontalAccuracy:F1} m, yaw ±{g.YawAccuracy:F1}°, alt {g.Altitude:F1} m");
-            if (location != null)
-                sb.AppendLine($"You: {location.Position}");
-            sb.AppendLine($"Streetscape: {streetscape.BuildingCount} buildings, {streetscape.TerrainCount} terrain   Anchor mode: {anchorMode}");
-            Monster closest = Closest(location);
-            if (closest != null)
-                sb.Append($"Nearest: {closest.Species.Name} {GeoMath.DistanceMeters(location.Position, closest.Position):F0} m, {closest.AnchorInfo}");
-            ui.DebugText.text = sb.ToString();
         }
 
         private Monster Closest(IGeoProvider location)

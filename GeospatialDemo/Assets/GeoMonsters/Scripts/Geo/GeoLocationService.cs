@@ -31,6 +31,7 @@ namespace GeoMonsters.Geo
 
         public IGeoProvider Current { get; private set; }
         public GeospatialGeoProvider Geospatial => geospatialProvider;
+        public DeviceGpsGeoProvider Gps => gpsProvider;
         public string VpsStatus { get; private set; } = "not checked";
         public string PermissionStatus { get; private set; } = "requesting";
 
@@ -89,6 +90,12 @@ namespace GeoMonsters.Geo
 #else
             return gpsProvider.HasFix ? (IGeoProvider)gpsProvider : null;
 #endif
+        }
+
+        /// <summary>Asks again at the current GPS position (e.g. after walking somewhere else).</summary>
+        public void RecheckVps()
+        {
+            vpsPromise = null;
         }
 
         /// <summary>Asks Google once whether VPS (Street View localization) exists where we stand.</summary>

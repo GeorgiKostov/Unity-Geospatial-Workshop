@@ -39,6 +39,19 @@ Course angle: **spatial computing**, not web maps. Geospatial tech, location-bas
 
 Total 3:45–4:00 plus breaks, which fits 4–5 hours with room for build problems. Builds are the biggest time sink, so they are front-loaded in the pre-work.
 
+**The 90-minute Geospatial hands-on in detail** (from Sol's review, `research/2026-12-04-sol-teaching-review.md`). Students use the showcase app and the [student guide](2026-geospatial-student-guide.md). Core tabs: EARTH and PLACE. Show only: MONSTERS, STREETSCAPE, SEMANTICS. Lecturer backup: RECORD. Skip in class: CLOUD.
+
+| Minutes | Activity |
+|---|---|
+| 0–10 | Pairs around tested phones. Run the editor mock and name the position source. |
+| 10–20 | EARTH indoors: permissions, GPS, Earth state, tracking. |
+| 20–40 | Outside at a pre-tested façade: CHECK VPS, point at buildings, note the errors before and after. |
+| 40–60 | PLACE: one Terrain anchor on a ground landmark, restart, RESTORE, compare. |
+| 60–80 | Back inside: one code exercise (one coordinate in `MonstersMode.SpawnAround`, Terrain offset 0 → 1 m in `PlaceMode`, or the 20 m gate in `GeoLocationService`). |
+| 80–90 | Each pair reports: source, one accuracy reading, what happened to their anchor. |
+
+Fallback: bad weather or no tracking after 5 minutes → RECORD → REPLAY LAST on the lecturer's phone (recorded beforehand; Geospatial on replay still to be tested), plus a screen capture of a good run.
+
 **If there's more time** (a follow-up project): **Relic Hunt**. Place 3–5 relics at real locations, show them on proximity, collect them in AR, optionally with a Mapbox minimap. Not part of the core 4–5 hours.
 
 **Cut compared with last year:** Niantic samples, SharedAR, NavMesh and the VPS Workshop as hands-on.

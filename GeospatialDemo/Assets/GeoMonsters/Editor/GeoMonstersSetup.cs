@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using GeoMonsters.Game;
 using GeoMonsters.Geo;
+using GeoMonsters.Showcase;
 using GeoMonsters.UI;
 using Google.XR.ARCoreExtensions;
 using Google.XR.ARCoreExtensions.Internal;
@@ -52,6 +53,9 @@ namespace GeoMonsters.EditorTools
             Material monsterMaterial = CreateMaterial("Monster", "Standard", Color.white);
             Material buildingMaterial = CreateMaterial("StreetscapeBuilding", "Legacy Shaders/Transparent/Diffuse", new Color(0.2f, 0.8f, 1f, 0.35f));
             Material terrainMaterial = CreateMaterial("StreetscapeTerrain", "Legacy Shaders/Transparent/Diffuse", new Color(0.3f, 1f, 0.3f, 0.25f));
+            Material planeMaterial = CreateMaterial("Plane", "Legacy Shaders/Transparent/Diffuse", new Color(1f, 1f, 1f, 0.15f));
+            Material semanticMaterial = CreateMaterial("SemanticOverlay", "GeoMonsters/SemanticOverlay", Color.white);
+            GameObject planePrefab = CreatePlanePrefab(planeMaterial);
             ARCoreExtensionsConfig config = CreateExtensionsConfig();
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -64,41 +68,74 @@ namespace GeoMonsters.EditorTools
             var sessionGo = new GameObject("AR Session", typeof(ARSession), typeof(ARInputManager));
             var session = sessionGo.GetComponent<ARSession>();
 
-            // 2) XR Origin + AR camera (same as GameObject > XR > XR Origin (Mobile AR))
-            var originGo = new GameObject("XR Origin", typeof(XROrigin), typeof(ARAnchorManager),
-                typeof(AREarthManager), typeof(ARStreetscapeGeometryManager));
+            // 2) XR Origin + AR camera (same as GameObject > XR > XR Origin (Mobile AR)) plus the trackable managers
+            var originGo = new GameObject("XR Origin", typeof(XROrigin), typeof(ARAnchorManager), typeof(ARRaycastManager),
+                typeof(ARPlaneManager), typeof(AREarthManager), typeof(ARStreetscapeGeometryManager));
             var offsetGo = new GameObject("Camera Offset");
             offsetGo.transform.SetParent(originGo.transform, false);
             Camera camera = CreateArCamera(offsetGo.transform);
             var origin = originGo.GetComponent<XROrigin>();
             origin.CameraFloorOffsetObject = offsetGo;
             origin.Camera = camera;
+            var planeManager = originGo.GetComponent<ARPlaneManager>();
+            planeManager.planePrefab = planePrefab;
+            planeManager.requestedDetectionMode = UnityEngine.XR.ARSubsystems.PlaneDetectionMode.Horizontal |
+                                                  UnityEngine.XR.ARSubsystems.PlaneDetectionMode.Vertical;
 
-            // 3) ARCore Extensions: adds Geospatial, Streetscape, Cloud Anchors ... on top of AR Foundation
-            var extensions = new GameObject("ARCore Extensions").AddComponent<ARCoreExtensions>();
+            // Depth for occlusion (Streetscape tab turns it on). Off by default: it costs performance.
+            var occlusion = camera.gameObject.AddComponent<AROcclusionManager>();
+            occlusion.requestedEnvironmentDepthMode = UnityEngine.XR.ARSubsystems.EnvironmentDepthMode.Disabled;
+            occlusion.enabled = false;
+
+            // 3) ARCore Extensions: adds Geospatial, Streetscape, Semantics, Cloud Anchors, Recording on top of AR Foundation
+            var extensionsGo = new GameObject("ARCore Extensions", typeof(ARCoreExtensions), typeof(ARSemanticManager),
+                typeof(ARRecordingManager), typeof(ARPlaybackManager));
+            var extensions = extensionsGo.GetComponent<ARCoreExtensions>();
             extensions.Session = session;
             extensions.Origin = origin;
             extensions.CameraManager = camera.GetComponent<ARCameraManager>();
             extensions.ARCoreExtensionsConfig = config;
 
-            // 4) Game objects
-            var gameGo = new GameObject("Game");
-            var geo = gameGo.AddComponent<GeoLocationService>();
-            var ui = gameGo.AddComponent<GameUI>();
-            var streetscape = gameGo.AddComponent<StreetscapeVisualizer>();
-            var controller = gameGo.AddComponent<GameController>();
+            // 4) The showcase: shared services, then one component per tab (tab order = component order)
+            var demoGo = new GameObject("Showcase");
+            var geo = demoGo.AddComponent<GeoLocationService>();
+            var ui = demoGo.AddComponent<ShowcaseUI>();
+            var streetscape = demoGo.AddComponent<StreetscapeVisualizer>();
+            var context = demoGo.AddComponent<ShowcaseContext>();
+            var app = demoGo.AddComponent<ShowcaseApp>();
+            demoGo.AddComponent<MonstersMode>();
+            demoGo.AddComponent<EarthMode>();
+            demoGo.AddComponent<PlaceMode>();
+            demoGo.AddComponent<StreetscapeMode>();
+            demoGo.AddComponent<SemanticsMode>();
+            demoGo.AddComponent<CloudAnchorsMode>();
+            demoGo.AddComponent<RecordMode>();
 
             SetField(geo, "earthManager", originGo.GetComponent<AREarthManager>());
             SetField(streetscape, "streetscapeManager", originGo.GetComponent<ARStreetscapeGeometryManager>());
             SetField(streetscape, "buildingMaterial", buildingMaterial);
             SetField(streetscape, "terrainMaterial", terrainMaterial);
-            SetField(controller, "geo", geo);
-            SetField(controller, "ui", ui);
-            SetField(controller, "anchorManager", originGo.GetComponent<ARAnchorManager>());
-            SetField(controller, "arSession", session);
-            SetField(controller, "arCamera", camera);
-            SetField(controller, "streetscape", streetscape);
-            SetField(controller, "monsterMaterial", monsterMaterial);
+            SetField(app, "context", context);
+
+            context.Session = session;
+            context.ArCamera = camera;
+            context.CameraManager = camera.GetComponent<ARCameraManager>();
+            context.AnchorManager = originGo.GetComponent<ARAnchorManager>();
+            context.RaycastManager = originGo.GetComponent<ARRaycastManager>();
+            context.PlaneManager = planeManager;
+            context.OcclusionManager = occlusion;
+            context.Extensions = extensions;
+            context.EarthManager = originGo.GetComponent<AREarthManager>();
+            context.StreetscapeManager = originGo.GetComponent<ARStreetscapeGeometryManager>();
+            context.SemanticManager = extensionsGo.GetComponent<ARSemanticManager>();
+            context.RecordingManager = extensionsGo.GetComponent<ARRecordingManager>();
+            context.PlaybackManager = extensionsGo.GetComponent<ARPlaybackManager>();
+            context.Geo = geo;
+            context.UI = ui;
+            context.Streetscape = streetscape;
+            context.BaseMaterial = monsterMaterial;
+            context.SemanticOverlayMaterial = semanticMaterial;
+            EditorUtility.SetDirty(context);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -177,9 +214,10 @@ namespace GeoMonsters.EditorTools
         {
             ARCoreExtensionsProjectSettings settings = ARCoreExtensionsProjectSettings.Instance;
             settings.GeospatialEnabled = true;
+            settings.CloudAnchorEnabled = true;   // needed by the CLOUD tab (CloudAnchorMode.Enabled in the config)
             settings.IsIOSSupportEnabled = false;
             settings.AndroidAuthenticationStrategySetting = AndroidAuthenticationStrategy.ApiKey;
-            string key = Environment.GetEnvironmentVariable(ApiKeyEnvironmentVariable);
+            string key = ReadApiKey();
             if (!string.IsNullOrEmpty(key))
             {
                 settings.AndroidCloudServicesApiKey = key;
@@ -198,10 +236,22 @@ namespace GeoMonsters.EditorTools
         /// </summary>
         private static void ForgetApiKeyFromEnvironment()
         {
-            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable(ApiKeyEnvironmentVariable))) return;
+            if (string.IsNullOrEmpty(ReadApiKey())) return;
             ARCoreExtensionsProjectSettings settings = ARCoreExtensionsProjectSettings.Instance;
             settings.AndroidCloudServicesApiKey = "";
             settings.Save();
+        }
+
+        /// <summary>
+        /// The key from the environment variable. If Unity Hub was started before the variable was set,
+        /// the process does not see it yet, so on Windows we also read the user's stored variables directly.
+        /// </summary>
+        private static string ReadApiKey()
+        {
+            string key = Environment.GetEnvironmentVariable(ApiKeyEnvironmentVariable);
+            if (string.IsNullOrEmpty(key) && Application.platform == RuntimePlatform.WindowsEditor)
+                key = Environment.GetEnvironmentVariable(ApiKeyEnvironmentVariable, EnvironmentVariableTarget.User);
+            return key?.Trim();
         }
 
         // ---------------- helpers ----------------
@@ -239,20 +289,41 @@ namespace GeoMonsters.EditorTools
             }
             config.GeospatialMode = GeospatialMode.Enabled;
             config.StreetscapeGeometryMode = StreetscapeGeometryMode.Enabled;
+            config.CloudAnchorMode = CloudAnchorMode.Enabled;   // API key auth: hosted anchors live 1 day
+            config.SemanticMode = SemanticMode.Disabled;        // the SEMANTICS tab enables it only on supported phones
             EditorUtility.SetDirty(config);
             return config;
+        }
+
+        /// <summary>A see-through plane with an outline, like the AR Foundation samples' default plane.</summary>
+        private static GameObject CreatePlanePrefab(Material material)
+        {
+            string path = Root + "/Settings/ARPlane.prefab";
+            var go = new GameObject("AR Plane", typeof(ARPlane), typeof(ARPlaneMeshVisualizer), typeof(MeshFilter),
+                typeof(MeshRenderer), typeof(MeshCollider), typeof(LineRenderer));
+            go.GetComponent<MeshRenderer>().sharedMaterial = material;
+            var line = go.GetComponent<LineRenderer>();
+            line.widthMultiplier = 0.01f;
+            line.useWorldSpace = false;
+            line.sharedMaterial = material;
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
+            UnityEngine.Object.DestroyImmediate(go);
+            return prefab;
         }
 
         private static Material CreateMaterial(string name, string shaderName, Color color)
         {
             string path = $"{Root}/Materials/{name}.mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            Shader shader = Shader.Find(shaderName);
+            if (shader == null) throw new Exception($"[GeoMonsters] Shader not found: {shaderName}");
             if (material == null)
             {
-                material = new Material(Shader.Find(shaderName));
+                material = new Material(shader);
                 AssetDatabase.CreateAsset(material, path);
             }
-            material.color = color;
+            material.shader = shader;
+            if (material.HasProperty("_Color")) material.color = color;
             EditorUtility.SetDirty(material);
             return material;
         }

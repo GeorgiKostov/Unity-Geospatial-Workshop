@@ -18,6 +18,7 @@ namespace GeoMonsters.Game
         private readonly Dictionary<TrackableId, GameObject> meshes = new Dictionary<TrackableId, GameObject>();
         private readonly Dictionary<TrackableId, ARStreetscapeGeometry> geometries = new Dictionary<TrackableId, ARStreetscapeGeometry>();
         private bool visible;
+        private Material lod2Material;
 
         public int BuildingCount { get; private set; }
         public int TerrainCount { get; private set; }
@@ -31,6 +32,10 @@ namespace GeoMonsters.Game
                 foreach (GameObject go in meshes.Values) go.SetActive(visible);
             }
         }
+
+        /// <summary>LOD2 buildings (with roof shapes) get a purple tint, LOD1 (boxes) stay blue.</summary>
+        private Material Lod2Material => lod2Material != null ? lod2Material
+            : lod2Material = new Material(buildingMaterial) { color = new Color(0.7f, 0.4f, 1f, 0.4f) };
 
         private void OnEnable()
         {
@@ -57,7 +62,8 @@ namespace GeoMonsters.Game
             bool isBuilding = geometry.streetscapeGeometryType == StreetscapeGeometryType.Building;
             var go = new GameObject(isBuilding ? "Streetscape Building" : "Streetscape Terrain");
             go.AddComponent<MeshFilter>().sharedMesh = geometry.mesh;
-            go.AddComponent<MeshRenderer>().sharedMaterial = isBuilding ? buildingMaterial : terrainMaterial;
+            go.AddComponent<MeshRenderer>().sharedMaterial = !isBuilding ? terrainMaterial
+                : geometry.quality == StreetscapeGeometryQuality.BuildingLOD2 ? Lod2Material : buildingMaterial;
             go.SetActive(visible);
             meshes[geometry.trackableId] = go;
             geometries[geometry.trackableId] = geometry;
