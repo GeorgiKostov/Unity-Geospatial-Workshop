@@ -1,0 +1,2 @@
+Z:\Teaching\SpatialComputing WS23-24\SCLocationCourse\GeospatialDemo\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+Z:\Teaching\SpatialComputing WS23-24\SCLocationCourse\GeospatialDemo\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\FramePacing\CMakeLists.txt

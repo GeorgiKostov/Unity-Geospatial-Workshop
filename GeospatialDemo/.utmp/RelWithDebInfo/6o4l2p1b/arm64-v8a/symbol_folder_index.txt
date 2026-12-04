@@ -1,0 +1,1 @@
+Z:\Teaching\SpatialComputing WS23-24\SCLocationCourse\GeospatialDemo\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\build\intermediates\cxx\RelWithDebInfo\6o4l2p1b\obj\arm64-v8a

@@ -3,6 +3,8 @@
 | Path | What it is |
 |---|---|
 | [2026-ws-semester-plan.md](2026-ws-semester-plan.md) | Semester plan: stack decision, schedule, splat unit, repo to-dos, lecturer checklist |
+| [2026-geospatial-setup-guide.md](2026-geospatial-setup-guide.md) | Step-by-step: ARCore Geospatial in Unity, Google Cloud key, build the Geo Monsters APK, Android XR outlook |
+| [../GeospatialDemo/](../GeospatialDemo/) | The Geo Monsters demo Unity project (Unity 6000.5.4f1) |
 | [2026-framework-comparison.md](2026-framework-comparison.md) | Every framework: version, Unity support, survival and course-fit rating, who dies next |
 | [2026-lbs-update-plan.md](2026-lbs-update-plan.md) | What changed since the 2025 deck and the 9-part lecture outline |
 | [research/](research/) | Dated Sonnet 5.5 research reports (Nov–Dec 2026) with sources |

@@ -22,7 +22,7 @@ Course angle: **spatial computing**, not web maps. Geospatial tech, location-bas
 
 ## 3. Stack
 
-- **Unity 6000.3.30f1** (6.3 LTS, supported to Dec 2027). If the NSDK demo stays, the lecturer needs a second install of 6000.3.14f1.
+- **Unity 6000.5.4f1** (decided 2026-12-04: the installed version, used by the Geo Monsters demo in `GeospatialDemo/`). 6.3 LTS (6000.3.30f1, supported to Dec 2027) is the conservative alternative. If the NSDK demo stays, the lecturer needs a second install of 6000.3.14f1.
 - **AR Foundation 6.7.1** with the ARCore and ARKit XR Plugins at 6.7.1. Build to **Android**; iOS is a bonus.
 - **ARCore Extensions 1.57.0** (Geospatial), wrapped in `IGeoProvider` with three implementations: Mock (editor), GPS + compass, Geospatial.
 - **Scaniverse** (scan) → **SuperSplat** (crop) → **aras-p UnityGaussianSplatting 2.0** (desktop viewer).
@@ -31,7 +31,7 @@ Course angle: **spatial computing**, not web maps. Geospatial tech, location-bas
 
 | Block | Time | Content |
 |---|---|---|
-| **Pre-work** (homework, before class) | – | Install Unity 6000.3.30f1 with the Android module. Clone the `ws2026` starter. Install Scaniverse on the phone. Enable developer mode and USB debugging. |
+| **Pre-work** (homework, before class) | – | Install Unity 6000.5.4f1 with the Android module. Clone the `ws2026` starter. Install Scaniverse on the phone. Enable developer mode and USB debugging. |
 | **1. Lecture** | 75 min | Deck "Putting it on the map 2026", shortened: past (10), the great split + graveyard (10), how positioning works: GPS, VPS, geospatial (20), Unity workflow today (15), splats + future (15), plus 5 min to introduce the hands-on. |
 | **2. Hands-on: Geospatial** | 90 min | Open the starter. Mock provider in the editor, then a phone build. Place one object at a lat/long chosen on campus (Mock → GPS → Geospatial). Walk outside and check that it lands. |
 | **3. Hands-on: Scan and splat** | 45 min | Scan a corner with Scaniverse, export SPZ, drop it into the desktop splat scene, place one game object in it. |
@@ -45,7 +45,7 @@ Total 3:45–4:00 plus breaks, which fits 4–5 hours with room for build proble
 
 ## 5. Repo work on `ws2026`
 
-1. Build `GeospatialARCoreExample` as the starter: Unity 6000.3.30f1, AR Foundation 6.7.1, ARCore Extensions 1.57 `#arf6`, `IGeoProvider` + three providers, one scene with a "place at lat/long" script and a debug overlay (accuracy, heading).
+1. ~~Build the starter~~ **Done 2026-12-04:** `GeospatialDemo/` (Geo Monsters, see `Course/2026-geospatial-setup-guide.md`). Original plan: Unity 6000.3.30f1, AR Foundation 6.7.1, ARCore Extensions 1.57 `#arf6`, `IGeoProvider` + three providers, one scene with a "place at lat/long" script and a debug overlay (accuracy, heading).
 2. Add a `SplatExample` desktop project: aras-p 2.0 + one campus scan (SPZ).
 3. Upgrade CesiumExample to 1.27, replace the Google tiles with World Terrain + OSM Buildings, and add a splat tileset scene.
 4. NianticExample: leave it on `ws2025`. If you want the live demo, make a small NSDK 4.5 scene on 6000.3.14f1. Otherwise show a video.
@@ -57,7 +57,7 @@ Total 3:45–4:00 plus breaks, which fits 4–5 hours with room for build proble
 - [ ] Google Cloud: ARCore API enabled. Check whether students need billing turned on.
 - [ ] Scaniverse: confirm a free account can export SPZ.
 - [ ] One campus scan opens in the aras-p viewer on the lab PCs (D3D12 or Vulkan GPU).
-- [ ] Lab PCs: Unity 6000.3.30f1 + Android module installed, or students bring laptops.
+- [ ] Lab PCs: Unity 6000.5.4f1 + Android module installed, or students bring laptops.
 - [ ] Decide: live NSDK demo (needs Unity 6000.3.14f1 + Scaniverse Site) or video.
 - [ ] Fill the Ocean Maps placeholder slide and trim the deck to 75 minutes.
 
