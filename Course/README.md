@@ -3,6 +3,7 @@
 | Path | What it is |
 |---|---|
 | [2026-ws-semester-plan.md](2026-ws-semester-plan.md) | Semester plan: stack decision, schedule, splat unit, repo to-dos, lecturer checklist |
+| [2026-framework-comparison.md](2026-framework-comparison.md) | Every framework: version, Unity support, survival and course-fit rating, who dies next |
 | [2026-lbs-update-plan.md](2026-lbs-update-plan.md) | What changed since the 2025 deck and the 9-part lecture outline |
 | [research/](research/) | Dated Sonnet 5.5 research reports (Nov–Dec 2026) with sources |
 | [deck/](deck/) | Source of the 2026 slide deck (`deck.json`, `deck.css`, one HTML file per slide) |
