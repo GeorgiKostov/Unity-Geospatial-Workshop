@@ -11,9 +11,9 @@
     "split", "scopely", "graveyard", "whydie",
     "standing", "scoreboard", "mhnow", "pikmin", "beyondgames", "odradek",
     "howitworks", "positioning", "maps", "arbasics", "arfeatures", "vps", "geospatial", "tiles3d", "splats",
-    "unity", "stack", "toolstatus", "nsdk", "arcore", "cesium", "mapbox", "othertools", "decide",
+    "unity", "stack", "toolstatus", "arcore", "cesium", "mapbox", "nsdk", "othertools", "decide",
     "practices", "safety", "density", "accuracy", "privacy",
-    "future", "lgm", "scandata", "glasses", "aiworld", "regulation",
+    "future", "glasses", "xrgeo", "xrport", "lgm", "scandata", "aiworld", "regulation",
     "buildit", "showcase", "workshop", "setup", "relichunt", "play", "takeaways", "qa"
   ],
   "sections": {
@@ -24,7 +24,7 @@
     "s5": {"description": "How it works: positioning, maps, AR features, VPS, 3D tiles and Gaussian splats.", "start": "howitworks"},
     "s6": {"description": "The Unity workflow today: the stack, the status of every SDK and how to choose.", "start": "unity"},
     "s7": {"description": "Best practices: safety, content density, accuracy, battery, spoofing and privacy.", "start": "practices"},
-    "s8": {"description": "Where it is all going: geospatial models, scan data, glasses, spatial AI and regulation.", "start": "future"},
+    "s8": {"description": "Where it is all going: AR glasses and Google's Geospatial on Android XR, geospatial models, scan data, spatial AI and regulation.", "start": "future"},
     "s9": {"description": "Build it: the Geo Monsters demo app, the workshop block, setup, the Relic Hunt follow-up, apps to try and takeaways.", "start": "buildit"}
   },
   "faces": {

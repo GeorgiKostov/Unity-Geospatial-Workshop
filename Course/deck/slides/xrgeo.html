@@ -1,0 +1,27 @@
+<section id="xrgeo" class="has-source" data-transition="fade">
+<div class="head">
+<p class="eyebrow violet">Future · 2 of 7</p>
+<h2>Location AR on Google’s glasses</h2>
+<p class="lede">One Street View VPS, from phone to headset to glasses.</p>
+</div>
+<div class="grid4">
+<div class="card amber pop" style="--i:0"><p class="tag-live" style="align-self:flex-start">Out · $1,799</p><h3>Galaxy XR</h3><p class="body">Headset. Unity + OpenXR. Geospatial ✓</p></div>
+<div class="card amber pop" style="--i:1"><p class="tag-live" style="align-self:flex-start">Out · $1,099+</p><h3>XREAL Aura</h3><p class="body">Wired glasses. Unity + OpenXR. Geospatial ✓</p></div>
+<div class="card pop" style="--i:2"><p class="tag-new" style="align-self:flex-start">10 Dec · $395+</p><h3>AI glasses</h3><p class="body">No display. Jetpack XR only, no Unity</p></div>
+<div class="card dashed pop" style="--i:3"><p class="tag-dead" style="align-self:flex-start">Announced</p><h3>Display glasses</h3><p class="body">Small display. Jetpack XR only</p></div>
+</div>
+<div class="grid2">
+<div class="card rise" style="--i:4"><p class="label">Same on every device</p><div class="check"><x-icon name="Check"></x-icon><p class="small">VPS check, pose, terrain and rooftop anchors</p></div><div class="check"><x-icon name="Check"></x-icon><p class="small">Same Cloud project, same Street View</p></div></div>
+<div class="card violet rise" style="--i:5"><p class="label">What changes</p><div class="check violet"><x-icon name="Check"></x-icon><p class="small">AI glasses: audio and cards, no 3D</p></div><div class="check violet"><x-icon name="Check"></x-icon><p class="small">Aura and AI glasses: not in Europe yet</p></div></div>
+</div>
+<p class="source">Source: Android Developers Blog, 17 Jun 2026; developer.android.com/develop/xr (devices, Unity, Geospatial); Road to VR, 12 Nov 2026.</p>
+<aside>This is why we teach Google’s stack: it is the only geospatial API that runs on phones today and on Google’s own XR devices. Four device classes.
+
+Samsung Galaxy XR, the headset, out since 21 October 2025 at $1,799. XREAL Aura, wired optical see-through glasses with a compute puck, orders since 28 October 2026 in the US, Canada and Korea, then Japan, from $1,099; Europe is not in the first rollout. Both run Unity through OpenXR plus Google’s Android XR Extensions for Unity, which add an “Android XR: Geospatial” feature (XRGeospatialManager, OpenXR extension XR_ANDROID_geospatial): VPS availability check, geospatial pose, geospatial and surface (terrain, rooftop) anchors.
+
+The Warby Parker and Gentle Monster AI glasses go on sale 10 December: camera, audio and Gemini, no display. Display glasses are announced without a date. Both are Kotlin and Jetpack XR only (Compose Glimmer for the display UI); Google’s tools page says no Unity. ARCore for Jetpack XR does expose geospatial pose and anchors on these glasses, so location still works, but the output is voice and glanceable cards, not 3D monsters on the street.
+
+Not verified: whether Streetscape Geometry, Scene Semantics and Geospatial Depth are exposed on Android XR yet. Say “anchors and pose, yes; the rest, check the docs”.
+
+Sources: https://android-developers.googleblog.com/2026/06/android-xr-geospatial-api-gemini.html ; https://developer.android.com/develop/xr/devices ; https://developer.android.com/develop/xr/arcore/geospatial ; https://roadtovr.com/android-xr-warby-parker-gentle-monster-release-date-price/</aside>
+</section>

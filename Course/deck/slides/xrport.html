@@ -1,0 +1,25 @@
+<section id="xrport" data-transition="fade">
+<div class="head">
+<p class="eyebrow violet">Future · 3 of 7</p>
+<h2>Geo Monsters on a headset or Aura</h2>
+<p class="lede">What our phone demo keeps, swaps and redesigns.</p>
+</div>
+<div class="grid3">
+<div class="card amber slidein" style="--i:0"><p class="label">Keeps</p><div class="check"><x-icon name="Check"></x-icon><p class="small">Game logic and points of interest</p></div><div class="check"><x-icon name="Check"></x-icon><p class="small">Saved lat/long coordinates</p></div><div class="check"><x-icon name="Check"></x-icon><p class="small">The IGeoProvider interface</p></div><div class="check"><x-icon name="Check"></x-icon><p class="small">Accuracy checks before placing</p></div></div>
+<div class="card slidein" style="--i:1"><p class="label">Swaps</p><div class="check"><x-icon name="Check"></x-icon><p class="small">ARCore XR Plugin → OpenXR: Android XR</p></div><div class="check"><x-icon name="Check"></x-icon><p class="small">ARCore Extensions → Android XR Extensions</p></div><div class="check"><x-icon name="Check"></x-icon><p class="small">AREarthManager → XRGeospatialManager</p></div><div class="check"><x-icon name="Check"></x-icon><p class="small">One new provider class</p></div></div>
+<div class="card violet slidein" style="--i:2"><p class="label">Redesigns</p><div class="check violet"><x-icon name="Check"></x-icon><p class="small">Touch → hands, eyes, pinch</p></div><div class="check violet"><x-icon name="Check"></x-icon><p class="small">See-through display: black is invisible</p></div><div class="check violet"><x-icon name="Check"></x-icon><p class="small">Small field of view: less on screen</p></div><div class="check violet"><x-icon name="Check"></x-icon><p class="small">Walking with it on your face: safety first</p></div></div>
+</div>
+<div class="card dashed fragment" style="flex-direction:row;align-items:center;gap:24px">
+<x-icon class="icon" name="Chat"></x-icon>
+<p>Which Geo Monsters feature would you keep on display-less AI glasses?</p>
+</div>
+<aside>The practical bridge from our workshop to glasses. If you built Geo Monsters behind IGeoProvider, porting to Galaxy XR or XREAL Aura is mostly a package swap and one new provider class: replace the ARCore XR Plugin and ARCore Extensions with Unity OpenXR: Android XR and Google’s Android XR Extensions for Unity, and replace AREarthManager and the anchor calls with XRGeospatialManager. Google recommends URP and Vulkan.
+
+The hard part is design, not code. There is no touch screen, so use hands, eyes and pinch. Optical see-through displays are additive: black draws nothing, so dark UI panels vanish. The field of view is small, so show less. And people walk with it on their face, so the safety slide from Part 7 matters even more.
+
+I have not built or tested this port; it is based on Google’s docs. There is no Unity route to the AI or display glasses: those need Kotlin and Jetpack XR.
+
+Click once for the question. Good answers: audio hints (“a monster is 20 m to your left”), a spoken compass, photo capture of a find.
+
+Sources: https://developer.android.com/develop/xr/unity ; https://developer.android.com/develop/xr/unity/geospatial</aside>
+</section>
