@@ -1,0 +1,8 @@
+# Old projects live on the ws2025 and archived-2024 branches
+/CesiumExample/
+/NianticExample/
+/GeospatialARCoreExample/
+
+# Lecturer material lives in a separate private repo
+/Course/
+/CLAUDE.md
