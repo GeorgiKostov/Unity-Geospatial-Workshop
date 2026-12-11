@@ -15,6 +15,8 @@ A Unity project for location-based AR with Google's ARCore Geospatial API. It is
 | 9 Places | Real cafés, castles and churches from OpenStreetMap, pinned around you and on the map | outdoors |
 | Your App | One pinned cube and an empty `MyApp.cs` to start your own idea | |
 
+**Just want to try it?** Download the ready-made APK from [Releases](https://github.com/GeorgiKostov/Unity-Geospatial-Workshop/releases/latest), open it on your Android phone and allow installing. It uses the course's ARCore key, which is switched off after the course; after that, build your own (below).
+
 ## What you need
 
 - **Unity 6000.5.4f1** with the Android Build Support module (tick OpenJDK and the Android SDK & NDK)
