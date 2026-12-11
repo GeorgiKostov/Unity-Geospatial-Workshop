@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using UnityEngine;
 
@@ -69,6 +70,38 @@ namespace GeoMonsters.Geo
             double latRad = c.Latitude * Mathf.Deg2Rad;
             double y = (1.0 - Math.Log(Math.Tan(latRad) + 1.0 / Math.Cos(latRad)) / Math.PI) / 2.0 * scale;
             return new Vector2d(x, y);
+        }
+
+        /// <summary>Reads "48.200830, 16.369920" (Google Maps format).</summary>
+        public static bool TryParseCoordinates(string text, out GeoCoordinate result)
+        {
+            result = default;
+            if (string.IsNullOrWhiteSpace(text)) return false;
+            string[] parts = text.Split(',');
+            if (parts.Length != 2) return false;
+            NumberStyles style = NumberStyles.Float;
+            CultureInfo inv = CultureInfo.InvariantCulture;
+            if (!double.TryParse(parts[0].Trim(), style, inv, out double lat) ||
+                !double.TryParse(parts[1].Trim(), style, inv, out double lng)) return false;
+            if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return false;
+            result = new GeoCoordinate(lat, lng);
+            return true;
+        }
+
+        /// <summary>The opposite of LatLngToWorldPixel: a global pixel position back to latitude/longitude.</summary>
+        public static GeoCoordinate WorldPixelToLatLng(Vector2d pixel, int zoom)
+        {
+            double scale = 256.0 * Math.Pow(2, zoom);
+            double longitude = pixel.x / scale * 360.0 - 180.0;
+            double n = Math.PI * (1.0 - 2.0 * pixel.y / scale);
+            double latitude = Math.Atan(Math.Sinh(n)) * Mathf.Rad2Deg;
+            return new GeoCoordinate(latitude, longitude);
+        }
+
+        /// <summary>How many metres one map pixel covers at this latitude and zoom (smaller = more detail).</summary>
+        public static double MetersPerPixel(double latitude, int zoom)
+        {
+            return 156543.03392 * Math.Cos(latitude * Mathf.Deg2Rad) / Math.Pow(2, zoom);
         }
     }
 

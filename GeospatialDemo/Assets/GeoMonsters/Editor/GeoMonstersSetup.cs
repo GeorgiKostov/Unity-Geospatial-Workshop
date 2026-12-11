@@ -2,7 +2,8 @@ using System;
 using System.IO;
 using GeoMonsters.Game;
 using GeoMonsters.Geo;
-using GeoMonsters.Showcase;
+using GeoMonsters.Core;
+using GeoMonsters.Labs;
 using GeoMonsters.UI;
 using Google.XR.ARCoreExtensions;
 using Google.XR.ARCoreExtensions.Internal;
@@ -16,6 +17,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.Management;
 
@@ -29,7 +31,8 @@ namespace GeoMonsters.EditorTools
     public static class GeoMonstersSetup
     {
         private const string Root = "Assets/GeoMonsters";
-        private const string ScenePath = Root + "/Scenes/GeoMonsters.unity";
+        private const string SceneFolder = Root + "/Scenes";
+        private const string CorePrefabPath = Root + "/Resources/GeoCore.prefab";
         private const string ApkPath = "Builds/GeoMonsters.apk";
         private const string ApiKeyEnvironmentVariable = "GEOMONSTERS_ARCORE_API_KEY";
 
@@ -43,12 +46,75 @@ namespace GeoMonsters.EditorTools
             Debug.Log("[GeoMonsters] Project settings configured for Android + ARCore Geospatial.");
         }
 
-        [MenuItem("Geo Monsters/2. Rebuild demo scene")]
-        public static void BuildScene()
+        [MenuItem("Geo Monsters/2. Rebuild Geo Core and lab scenes")]
+        public static void BuildScenes()
+        {
+            bool firstTime = !File.Exists(CorePrefabPath); // nothing to overwrite yet
+            if (!Application.isBatchMode && !firstTime && !EditorUtility.DisplayDialog("Rebuild Geo Labs",
+                    "This overwrites the GeoCore prefab and every lab scene in " + SceneFolder +
+                    ". Changes you made to those scenes are lost.", "Rebuild", "Cancel"))
+            {
+                return;
+            }
+            EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
+            BuildGeoCorePrefab();
+
+            var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
+            void Lab<T>(string sceneName, Action<Scene> extras = null) where T : Lab
+            {
+                Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                new GameObject(sceneName, typeof(T));
+                extras?.Invoke(scene);
+                string path = $"{SceneFolder}/{sceneName}.unity";
+                EditorSceneManager.SaveScene(scene, path);
+                scenes.Add(new EditorBuildSettingsScene(path, true));
+            }
+
+            Lab<LabMenu>(GeoCore.MenuScene);
+            Lab<LabGps>("Lab01_Gps");
+            Lab<LabVps>("Lab02_Vps");
+            Lab<LabMap>("Lab03_Map");
+            Lab<LabPin>("Lab04_Pin", _ =>
+            {
+                // Three example pins around the editor's fake start position (Karlsplatz, Vienna)
+                Pin("Cube 30 m north", PrimitiveType.Cube, Vector3.one, "48.200830, 16.369920", PinLook.ThisObject, 1f);
+                Pin("Pillar 40 m east", PrimitiveType.Cylinder, new Vector3(0.5f, 5f, 0.5f), "48.200560, 16.370465", PinLook.ThisObject, 1f);
+                Pin("Big Rumbler", PrimitiveType.Cube, Vector3.one, "48.200400, 16.369700", PinLook.Rumbler, 3f);
+            });
+            Lab<LabMonsters>("Lab05_Monsters");
+            Lab<LabStreetscape>("Lab06_Streetscape");
+            Lab<LabSemantics>("Lab07_Semantics");
+            Lab<LabRecord>("Lab08_Record");
+            Lab<MyApp>("Lab99_YourApp", _ =>
+                Pin("My Cube", PrimitiveType.Cube, Vector3.one, "48.200830, 16.369920", PinLook.ThisObject, 1f));
+
+            EditorBuildSettings.scenes = scenes.ToArray();
+            EditorSceneManager.OpenScene(scenes[0].path);
+            Debug.Log($"[GeoMonsters] Saved the GeoCore prefab and {scenes.Count} scenes to {SceneFolder}");
+        }
+
+        /// <summary>A primitive with a GeoPin, saved in the open scene.</summary>
+        private static void Pin(string name, PrimitiveType shape, Vector3 scale, string coordinates, PinLook look, float size)
+        {
+            GameObject go = GameObject.CreatePrimitive(shape);
+            go.name = name;
+            go.transform.localScale = scale;
+            var pin = go.AddComponent<GeoPin>();
+            GeoMath.TryParseCoordinates(coordinates, out GeoCoordinate target);
+            pin.Setup(target, look, size, AnchorMode.Terrain);
+            EditorUtility.SetDirty(pin);
+        }
+
+        /// <summary>
+        /// The shared AR rig every lab uses: AR Session, XR Origin + camera, ARCore Extensions,
+        /// location service, HUD. Saved as Resources/GeoCore.prefab; Lab.cs loads it at runtime.
+        /// </summary>
+        private static void BuildGeoCorePrefab()
         {
             EnsureFolder(Root + "/Scenes");
             EnsureFolder(Root + "/Materials");
             EnsureFolder(Root + "/Settings");
+            EnsureFolder(Root + "/Resources");
 
             Material monsterMaterial = CreateMaterial("Monster", "Standard", Color.white);
             Material buildingMaterial = CreateMaterial("StreetscapeBuilding", "Legacy Shaders/Transparent/Diffuse", new Color(0.2f, 0.8f, 1f, 0.35f));
@@ -58,19 +124,23 @@ namespace GeoMonsters.EditorTools
             GameObject planePrefab = CreatePlanePrefab(planeMaterial);
             ARCoreExtensionsConfig config = CreateExtensionsConfig();
 
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            Scene temp = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var root = new GameObject("GeoCore");
 
             var light = new GameObject("Directional Light").AddComponent<Light>();
             light.type = LightType.Directional;
+            light.transform.SetParent(root.transform, false);
             light.transform.rotation = Quaternion.Euler(50, -30, 0);
 
             // 1) AR Session: starts and runs ARCore
             var sessionGo = new GameObject("AR Session", typeof(ARSession), typeof(ARInputManager));
+            sessionGo.transform.SetParent(root.transform, false);
             var session = sessionGo.GetComponent<ARSession>();
 
             // 2) XR Origin + AR camera (same as GameObject > XR > XR Origin (Mobile AR)) plus the trackable managers
             var originGo = new GameObject("XR Origin", typeof(XROrigin), typeof(ARAnchorManager), typeof(ARRaycastManager),
                 typeof(ARPlaneManager), typeof(AREarthManager), typeof(ARStreetscapeGeometryManager));
+            originGo.transform.SetParent(root.transform, false);
             var offsetGo = new GameObject("Camera Offset");
             offsetGo.transform.SetParent(originGo.transform, false);
             Camera camera = CreateArCamera(offsetGo.transform);
@@ -82,64 +152,54 @@ namespace GeoMonsters.EditorTools
             planeManager.requestedDetectionMode = UnityEngine.XR.ARSubsystems.PlaneDetectionMode.Horizontal |
                                                   UnityEngine.XR.ARSubsystems.PlaneDetectionMode.Vertical;
 
-            // Depth for occlusion (Streetscape tab turns it on). Off by default: it costs performance.
+            // Depth for occlusion (the Streetscape lab turns it on). Off by default: it costs performance.
             var occlusion = camera.gameObject.AddComponent<AROcclusionManager>();
             occlusion.requestedEnvironmentDepthMode = UnityEngine.XR.ARSubsystems.EnvironmentDepthMode.Disabled;
             occlusion.enabled = false;
 
-            // 3) ARCore Extensions: adds Geospatial, Streetscape, Semantics, Cloud Anchors, Recording on top of AR Foundation
+            // 3) ARCore Extensions: adds Geospatial, Streetscape, Semantics, Recording on top of AR Foundation
             var extensionsGo = new GameObject("ARCore Extensions", typeof(ARCoreExtensions), typeof(ARSemanticManager),
                 typeof(ARRecordingManager), typeof(ARPlaybackManager));
+            extensionsGo.transform.SetParent(root.transform, false);
             var extensions = extensionsGo.GetComponent<ARCoreExtensions>();
             extensions.Session = session;
             extensions.Origin = origin;
             extensions.CameraManager = camera.GetComponent<ARCameraManager>();
             extensions.ARCoreExtensionsConfig = config;
 
-            // 4) The showcase: shared services, then one component per tab (tab order = component order)
-            var demoGo = new GameObject("Showcase");
-            var geo = demoGo.AddComponent<GeoLocationService>();
-            var ui = demoGo.AddComponent<ShowcaseUI>();
-            var streetscape = demoGo.AddComponent<StreetscapeVisualizer>();
-            var context = demoGo.AddComponent<ShowcaseContext>();
-            var app = demoGo.AddComponent<ShowcaseApp>();
-            demoGo.AddComponent<MonstersMode>();
-            demoGo.AddComponent<EarthMode>();
-            demoGo.AddComponent<PlaceMode>();
-            demoGo.AddComponent<StreetscapeMode>();
-            demoGo.AddComponent<SemanticsMode>();
-            demoGo.AddComponent<CloudAnchorsMode>();
-            demoGo.AddComponent<RecordMode>();
-
+            // 4) Shared services
+            var servicesGo = new GameObject("Services");
+            servicesGo.transform.SetParent(root.transform, false);
+            var geo = servicesGo.AddComponent<GeoLocationService>();
+            var hud = servicesGo.AddComponent<LabHud>();
+            var streetscape = servicesGo.AddComponent<StreetscapeVisualizer>();
             SetField(geo, "earthManager", originGo.GetComponent<AREarthManager>());
             SetField(streetscape, "streetscapeManager", originGo.GetComponent<ARStreetscapeGeometryManager>());
             SetField(streetscape, "buildingMaterial", buildingMaterial);
             SetField(streetscape, "terrainMaterial", terrainMaterial);
-            SetField(app, "context", context);
 
-            context.Session = session;
-            context.ArCamera = camera;
-            context.CameraManager = camera.GetComponent<ARCameraManager>();
-            context.AnchorManager = originGo.GetComponent<ARAnchorManager>();
-            context.RaycastManager = originGo.GetComponent<ARRaycastManager>();
-            context.PlaneManager = planeManager;
-            context.OcclusionManager = occlusion;
-            context.Extensions = extensions;
-            context.EarthManager = originGo.GetComponent<AREarthManager>();
-            context.StreetscapeManager = originGo.GetComponent<ARStreetscapeGeometryManager>();
-            context.SemanticManager = extensionsGo.GetComponent<ARSemanticManager>();
-            context.RecordingManager = extensionsGo.GetComponent<ARRecordingManager>();
-            context.PlaybackManager = extensionsGo.GetComponent<ARPlaybackManager>();
-            context.Geo = geo;
-            context.UI = ui;
-            context.Streetscape = streetscape;
-            context.BaseMaterial = monsterMaterial;
-            context.SemanticOverlayMaterial = semanticMaterial;
-            EditorUtility.SetDirty(context);
+            var core = root.AddComponent<GeoCore>();
+            core.Session = session;
+            core.ArCamera = camera;
+            core.CameraManager = camera.GetComponent<ARCameraManager>();
+            core.AnchorManager = originGo.GetComponent<ARAnchorManager>();
+            core.RaycastManager = originGo.GetComponent<ARRaycastManager>();
+            core.PlaneManager = planeManager;
+            core.OcclusionManager = occlusion;
+            core.Extensions = extensions;
+            core.EarthManager = originGo.GetComponent<AREarthManager>();
+            core.StreetscapeManager = originGo.GetComponent<ARStreetscapeGeometryManager>();
+            core.SemanticManager = extensionsGo.GetComponent<ARSemanticManager>();
+            core.RecordingManager = extensionsGo.GetComponent<ARRecordingManager>();
+            core.PlaybackManager = extensionsGo.GetComponent<ARPlaybackManager>();
+            core.Geo = geo;
+            core.Hud = hud;
+            core.Streetscape = streetscape;
+            core.BaseMaterial = monsterMaterial;
+            core.SemanticOverlayMaterial = semanticMaterial;
 
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
-            Debug.Log("[GeoMonsters] Scene saved to " + ScenePath);
+            PrefabUtility.SaveAsPrefabAsset(root, CorePrefabPath);
+            UnityEngine.Object.DestroyImmediate(root);
         }
 
         [MenuItem("Geo Monsters/3. Build APK")]
@@ -148,7 +208,7 @@ namespace GeoMonsters.EditorTools
             Directory.CreateDirectory("Builds");
             var options = new BuildPlayerOptions
             {
-                scenes = new[] { ScenePath },
+                scenes = Array.ConvertAll(EditorBuildSettings.scenes, s => s.path),
                 locationPathName = ApkPath,
                 target = BuildTarget.Android,
                 options = BuildOptions.None
@@ -163,11 +223,18 @@ namespace GeoMonsters.EditorTools
             }
         }
 
-        /// <summary>Batch-mode entry point: configure, build scene, build APK.</summary>
+        /// <summary>Batch-mode entry point: configure and build the APK, keeping the scenes as they are.</summary>
+        public static void ConfigureAndBuildApk()
+        {
+            ConfigureProject();
+            BuildApk();
+        }
+
+        /// <summary>Batch-mode entry point: configure, rebuild the scenes, build APK.</summary>
         public static void SetupAndBuild()
         {
             ConfigureProject();
-            BuildScene();
+            BuildScenes();
             BuildApk();
         }
 
@@ -214,7 +281,7 @@ namespace GeoMonsters.EditorTools
         {
             ARCoreExtensionsProjectSettings settings = ARCoreExtensionsProjectSettings.Instance;
             settings.GeospatialEnabled = true;
-            settings.CloudAnchorEnabled = true;   // needed by the CLOUD tab (CloudAnchorMode.Enabled in the config)
+            settings.CloudAnchorEnabled = false;  // must match CloudAnchorMode in the config, or the build fails
             settings.IsIOSSupportEnabled = false;
             settings.AndroidAuthenticationStrategySetting = AndroidAuthenticationStrategy.ApiKey;
             string key = ReadApiKey();
@@ -289,7 +356,7 @@ namespace GeoMonsters.EditorTools
             }
             config.GeospatialMode = GeospatialMode.Enabled;
             config.StreetscapeGeometryMode = StreetscapeGeometryMode.Enabled;
-            config.CloudAnchorMode = CloudAnchorMode.Enabled;   // API key auth: hosted anchors live 1 day
+            config.CloudAnchorMode = CloudAnchorMode.Disabled;  // must match CloudAnchorEnabled in the project settings
             config.SemanticMode = SemanticMode.Disabled;        // the SEMANTICS tab enables it only on supported phones
             EditorUtility.SetDirty(config);
             return config;

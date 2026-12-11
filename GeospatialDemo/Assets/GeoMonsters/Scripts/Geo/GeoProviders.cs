@@ -96,7 +96,8 @@ namespace GeoMonsters.Geo
         public string Name => "ARCore Geospatial";
 
         /// <summary>True only when Earth is enabled and currently tracking.</summary>
-        public bool HasFix => earthManager != null &&
+        public bool HasFix => !Application.isEditor && // ARCore's native library does not exist in the Unity editor
+                              earthManager != null &&
                               earthManager.EarthState == EarthState.Enabled &&
                               earthManager.EarthTrackingState == TrackingState.Tracking;
 
@@ -128,7 +129,8 @@ namespace GeoMonsters.Geo
 
         /// <summary>The raw camera pose: lat, lng, altitude, EUN rotation and all accuracies.</summary>
         public GeospatialPose Pose => earthManager.CameraGeospatialPose;
-        public EarthState EarthState => earthManager != null ? earthManager.EarthState : EarthState.ErrorInternal;
-        public TrackingState TrackingState => earthManager != null ? earthManager.EarthTrackingState : TrackingState.None;
+        public EarthState EarthState => Application.isEditor ? EarthState.ErrorSessionNotReady
+            : earthManager != null ? earthManager.EarthState : EarthState.ErrorInternal;
+        public TrackingState TrackingState => !Application.isEditor && earthManager != null ? earthManager.EarthTrackingState : TrackingState.None;
     }
 }

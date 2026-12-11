@@ -61,6 +61,7 @@ namespace GeoMonsters.Game
             if (meshes.ContainsKey(geometry.trackableId) || geometry.mesh == null) return;
             bool isBuilding = geometry.streetscapeGeometryType == StreetscapeGeometryType.Building;
             var go = new GameObject(isBuilding ? "Streetscape Building" : "Streetscape Terrain");
+            go.transform.SetParent(transform, false); // keep meshes alive with GeoCore when labs change
             go.AddComponent<MeshFilter>().sharedMesh = geometry.mesh;
             go.AddComponent<MeshRenderer>().sharedMaterial = !isBuilding ? terrainMaterial
                 : geometry.quality == StreetscapeGeometryQuality.BuildingLOD2 ? Lod2Material : buildingMaterial;

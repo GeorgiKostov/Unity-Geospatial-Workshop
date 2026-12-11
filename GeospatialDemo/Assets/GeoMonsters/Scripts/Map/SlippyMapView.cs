@@ -83,6 +83,19 @@ namespace GeoMonsters.Map
             return new Vector2((float)(p.x - centerPixel.x), (float)-(p.y - centerPixel.y));
         }
 
+        /// <summary>The opposite of ToMapPosition: a local UI position (relative to the map center) back to lat/lng.</summary>
+        public GeoCoordinate FromMapPosition(Vector2 local)
+        {
+            var pixel = new Vector2d(centerPixel.x + local.x, centerPixel.y - local.y);
+            return GeoMath.WorldPixelToLatLng(pixel, zoom);
+        }
+
+        /// <summary>The URL of one tile, e.g. https://tile.openstreetmap.org/18/142837/90978.png</summary>
+        public string TileUrl(int z, int x, int y)
+        {
+            return tileUrlTemplate.Replace("{z}", z.ToString()).Replace("{x}", x.ToString()).Replace("{y}", y.ToString());
+        }
+
         public RectTransform MarkerContainer => markerContainer;
 
         private Texture2D GetTile(int z, int x, int y)
@@ -102,9 +115,7 @@ namespace GeoMonsters.Map
         private IEnumerator Download(string key, int z, int x, int y)
         {
             loading.Add(key);
-            string url = tileUrlTemplate.Replace("{z}", z.ToString())
-                                        .Replace("{x}", x.ToString())
-                                        .Replace("{y}", y.ToString());
+            string url = TileUrl(z, x, y);
             using (UnityWebRequest request = UnityWebRequestTexture.GetTexture(url))
             {
                 request.SetRequestHeader("User-Agent", userAgent);

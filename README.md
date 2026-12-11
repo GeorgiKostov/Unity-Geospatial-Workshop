@@ -1,6 +1,18 @@
-# Unity Geospatial Workshop: Geo Monsters
+# Unity Geospatial Workshop: Geo Labs
 
-A Unity demo of Google's ARCore Geospatial API: you pin content to real places on Earth and catch monsters on your street. It was built for the "Putting it on the map" workshop (Spatial Computing, WS 2026).
+A Unity project for location-based AR with Google's ARCore Geospatial API. It is a set of small **labs**, each one scene with one short, commented script that teaches one idea, plus an empty starter for your own app. It was built for the "Putting it on the map" workshop (Spatial Computing, WS 2026).
+
+| Lab | What you learn | Where |
+|---|---|---|
+| 1 GPS only | The phone's GPS and compass, and why they are 5–50 m off | anywhere |
+| 2 VPS | ARCore Geospatial: the camera is matched against Street View for metre accuracy | outdoors |
+| 3 Map tiles | A 2D map from OpenStreetMap tiles, and the zoom/x/y maths behind it | anywhere |
+| 4 Pin it | Paste coordinates from Google Maps and an object appears there: size, height, anchor type | outdoors |
+| 5 Monsters | A tiny game: monsters spawn around you, find them on the map, catch them in AR | outdoors |
+| 6 Streetscape | Google's 3D buildings around you; hide things behind real walls | outdoors |
+| 7 Scene Semantics | Every camera pixel labelled: sky, building, road, person… | outdoors |
+| 8 Record & Replay | Record a walk outside, replay it indoors; the other labs work on the replay | anywhere |
+| Your App | One pinned cube and an empty `MyApp.cs` to start your own idea | |
 
 ## What you need
 
@@ -19,12 +31,29 @@ A Unity demo of Google's ARCore Geospatial API: you pin content to real places o
 3. Switch the platform to Android and build with **Geo Monsters → 3. Build APK**.
 4. Go outside. Geospatial needs streets and buildings in view.
 
+In the Unity editor every lab runs with a fake location (move with WASD, turn with Q/E). AR itself only runs on the phone.
+
+## Pin your own object (2 minutes)
+
+1. Open `Assets/GeoMonsters/Scenes/Lab99_YourApp` (or any lab scene).
+2. *GameObject → 3D Object → Cube*, then *Add Component → GeoPin*.
+3. In Google Maps, right-click a spot and click the numbers to copy them. Paste them into **Coordinates**.
+4. Set **Size** (metres), **Height Above Ground** and **Anchor Type** (Terrain, Rooftop or WGS84). Press Play.
+
+## Ideas to build
+
+- **Treasure hunt:** hide a few GeoPins, show "warmer / colder" from the distance.
+- **Audio tour:** play a clip when someone gets within 20 m of a pin.
+- **AR signs:** big labels on rooftop anchors.
+- **Territory game:** colour the map tiles you have walked through.
+- **Ghost walls:** hide monsters behind real buildings with Streetscape.
+
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `GeospatialDemo/` | The Unity project: one scene with seven tabs (Earth, Place, Monsters, Streetscape, Semantics, Record, Cloud) |
-| `Docs/student-guide.md` | The ideas in plain words, what each tab shows, and troubleshooting |
+| `GeospatialDemo/` | The Unity project. Scenes in `Assets/GeoMonsters/Scenes`, one script per lab in `Assets/GeoMonsters/Scripts/Labs` |
+| `Docs/student-guide.md` | The ideas in plain words, what each lab shows, and troubleshooting |
 | `Docs/setup-guide.md` | Run the demo, rebuild it from an empty project, set up the API key |
 | `AGENTS.md` | Context for AI coding assistants (Claude Code, Codex, Cursor and so on) |
 

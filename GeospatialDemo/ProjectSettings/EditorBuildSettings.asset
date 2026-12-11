@@ -6,8 +6,35 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/GeoMonsters/Scenes/GeoMonsters.unity
-    guid: 0c282e493bf55354ca73834284254ba9
+    path: Assets/GeoMonsters/Scenes/Menu.unity
+    guid: 51491275763344d8e89c66e2f74f1ee8
+  - enabled: 1
+    path: Assets/GeoMonsters/Scenes/Lab01_Gps.unity
+    guid: 1eab9aa706b1c4bea865dbbf31026d86
+  - enabled: 1
+    path: Assets/GeoMonsters/Scenes/Lab02_Vps.unity
+    guid: 7029963a206bb4fe5853447a21ace382
+  - enabled: 1
+    path: Assets/GeoMonsters/Scenes/Lab03_Map.unity
+    guid: 2af39efb022374d0e860e14786627947
+  - enabled: 1
+    path: Assets/GeoMonsters/Scenes/Lab04_Pin.unity
+    guid: bc1f41723ec3d4802a43228e5a376269
+  - enabled: 1
+    path: Assets/GeoMonsters/Scenes/Lab05_Monsters.unity
+    guid: 643a7a81b9ba04973b1433b7903c46d3
+  - enabled: 1
+    path: Assets/GeoMonsters/Scenes/Lab06_Streetscape.unity
+    guid: fb49caedefdc040fa82287ae8fa3eaee
+  - enabled: 1
+    path: Assets/GeoMonsters/Scenes/Lab07_Semantics.unity
+    guid: 684eb420431c244b591c4bbf37a4fa34
+  - enabled: 1
+    path: Assets/GeoMonsters/Scenes/Lab08_Record.unity
+    guid: 770659b9ffb7b47b0abe9997762ba7ce
+  - enabled: 1
+    path: Assets/GeoMonsters/Scenes/Lab99_YourApp.unity
+    guid: 5f58c9ff139aa4e7bb993b72e0f37ec2
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: b44bed93993e1b647a591c1b6ea27b9d, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 56117c3dec13ec2419cc0791483fa24f, type: 2}

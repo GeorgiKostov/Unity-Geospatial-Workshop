@@ -1,4 +1,4 @@
-# Geo Monsters: ARCore Geospatial setup guide (WS 2026/27)
+# Geo Labs: ARCore Geospatial setup guide (WS 2026/27)
 
 A step-by-step guide to building a location-based AR game in Unity with Google ARCore Geospatial. At the end you have an Android APK where you:
 
@@ -16,16 +16,15 @@ Checked on 2026-12-04 with Unity **6000.5.4f1**, AR Foundation **6.7.1**, ARCore
 
 | Feature | What it does | Game idea | In the demo |
 |---|---|---|---|
-| **Earth / VPS localization** | Combines GPS, compass and the camera image matched against Street View. Typically about 1–5 m and a few degrees of heading, where VPS is available. | Content that stays on the exact same spot for everybody. | EARTH tab |
-| **VPS availability check** | Asks Google whether Street View localization exists at a lat/lng. | Fall back to GPS-only quests where there is no coverage. | EARTH tab, CHECK VPS |
-| **WGS84 anchor** | Pins content at lat/lng plus an absolute altitude above the ellipsoid. | Drones or rings floating at a fixed height. | MONSTERS / PLACE: WGS84 |
-| **Terrain anchor** | Pins content at lat/lng on the ground. Google supplies the ground height. | Treasure chests and NPCs on the footpath. | MONSTERS / PLACE: TERRAIN (default) |
-| **Rooftop anchor** | Pins content on top of the building at lat/lng, or on the ground if there is no building. | A boss on the university roof. | MONSTERS / PLACE: ROOFTOP |
-| **Streetscape Geometry** | Low-poly meshes of buildings and terrain within about 100 m. | Occlusion, physics, hiding behind real corners. | STREETSCAPE tab, MESH |
-| **Geospatial Depth** | Extends depth occlusion with Streetscape meshes. | Distant creatures disappearing behind buildings. | STREETSCAPE tab, DEPTH (supported phones) |
-| **Scene Semantics** | Labels every camera pixel: sky, building, tree, road, person… | Replace the sky, spawn only on sidewalks. | SEMANTICS tab (supported phones) |
-| **Cloud Anchors** | Uploads a spot the camera learned; other phones resolve it by id. No Street View needed. | Shared indoor treasure, two-player hide and seek. | CLOUD tab |
-| **Recording & Playback** | Records camera and sensors to MP4 and replays it as if live. | Debug outdoor sessions at your desk. | RECORD tab |
+| **Earth / VPS localization** | Combines GPS, compass and the camera image matched against Street View. Typically about 1–5 m and a few degrees of heading, where VPS is available. | Content that stays on the exact same spot for everybody. | Lab 2 VPS |
+| **VPS availability check** | Asks Google whether Street View localization exists at a lat/lng. | Fall back to GPS-only quests where there is no coverage. | Lab 2 VPS, CHECK VPS |
+| **WGS84 anchor** | Pins content at lat/lng plus an absolute altitude above the ellipsoid. | Drones or rings floating at a fixed height. | Lab 4 Pin it / 5 Monsters: WGS84 |
+| **Terrain anchor** | Pins content at lat/lng on the ground. Google supplies the ground height. | Treasure chests and NPCs on the footpath. | Lab 4 Pin it / 5 Monsters: Terrain (default) |
+| **Rooftop anchor** | Pins content on top of the building at lat/lng, or on the ground if there is no building. | A boss on the university roof. | Lab 4 Pin it / 5 Monsters: Rooftop |
+| **Streetscape Geometry** | Low-poly meshes of buildings and terrain within about 100 m. | Occlusion, physics, hiding behind real corners. | Lab 6 Streetscape, MESH |
+| **Geospatial Depth** | Extends depth occlusion with Streetscape meshes. | Distant creatures disappearing behind buildings. | Lab 6 Streetscape, DEPTH (supported phones) |
+| **Scene Semantics** | Labels every camera pixel: sky, building, tree, road, person… | Replace the sky, spawn only on sidewalks. | Lab 7 Semantics (supported phones) |
+| **Recording & Playback** | Records camera and sensors to MP4 and replays it as if live. | Debug outdoor sessions at your desk. | Lab 8 Record & Replay |
 | Geospatial Creator | Place anchors in the Unity editor on Google's 3D city model. | Author a campus route at your desk. | **No: blocked in Austria** (Google 3D Tiles return 403 for EEA-billed projects since 8 Jul 2025) |
 
 **Map:** Geospatial has no map view of its own. The demo draws a simple OpenStreetMap tile map, which is about 100 lines of Web Mercator maths with no SDK. Mapbox or ArcGIS could replace it later.
@@ -52,13 +51,13 @@ Checked on 2026-12-04 with Unity **6000.5.4f1**, AR Foundation **6.7.1**, ARCore
 2. **Open it.** Unity Hub → *Add* → `Unity-Geospatial-Workshop/GeospatialDemo` → open with 6000.5.4f1. The first import takes a few minutes.
 3. **Switch to Android.** *File → Build Profiles → Android → Switch Platform*.
 4. **Add the ARCore API key** (Part D below). Without a key the app still runs, but it only uses GPS.
-5. **Run the setup menu.** *Geo Monsters → 1. Configure project settings*, then *Geo Monsters → 2. Rebuild demo scene*.
+5. **Run the setup menu.** *Geo Monsters → 1. Configure project settings*. The lab scenes are already in the repo; *2. Rebuild Geo Core and lab scenes* only regenerates them from code (it overwrites your changes to them).
 6. **Build.** Plug in the phone with USB debugging on, then *Geo Monsters → 3. Build APK*. The APK lands at `GeospatialDemo/Builds/GeoMonsters.apk`. Install it:
    ```powershell
    & "C:\Program Files\Unity\Hub\Editor\6000.5.4f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe" install -r Unity-Geospatial-Workshop\GeospatialDemo\Builds\GeoMonsters.apk
    ```
    Build with the menu, not *File → Build Profiles → Build And Run*: only *3. Build APK* blanks the API key in the settings file again afterwards. If you do use Build And Run, clear the key in the ARCore Extensions settings before you commit.
-7. **Play outside.** Allow camera and precise location. Start in the **EARTH** tab and point at buildings until it shows **Good** or **Excellent** (the **i** button, top right, opens the debug panel with `Earth: Enabled / Tracking`). Then open **MONSTERS**, walk within about 80 m of a monster and tap **AR VIEW**.
+7. **Play outside.** Allow camera and precise location. Open lab **2 VPS** and point at buildings until it shows **Good** or **Excellent** and the status chip turns green (tap the chip to see every check). Then open **5 Monsters** and tap **AR VIEW**.
 
 **Editor test without a phone:** press Play. The editor mock puts you at Karlsplatz, Vienna. W/S walks, A/D moves sideways, Q/E turns. AR does not run in the editor, but the map, spawning and UI all do.
 
@@ -99,7 +98,7 @@ Alternatively, download `arcore-unity-extensions-1.57.0-arf6.tgz` from [GitHub r
 - **Android Authentication Strategy:** `API Key` for class use, or `Keyless` (see Part D).
 - **Android API Key:** paste the key. ⚠️ This is saved in `ProjectSettings/ARCoreExtensionsProjectSettings.json`. Our repo is **public**, so never commit a key. Use the environment variable route from Part D.
 - **Optional Features → Geospatial:** ✔. This adds `play-services-location` and the location permission to the build.
-- **Optional Features → Cloud Anchors:** ✔. Needed for the CLOUD tab; if the config asset (B8) enables Cloud Anchors and this is off, the build fails.
+- **Optional Features → Cloud Anchors:** leave it off. It must match *Cloud Anchor Mode* in the config asset (B8), or the build fails.
 
 ### B6. Player settings (Android tab)
 
@@ -121,17 +120,17 @@ If you picked URP, open your *Universal Renderer Data* asset → **Add Renderer 
 *Project window → Create → XR → ARCore Extensions Config*:
 - **Geospatial Mode:** Enabled
 - **Streetscape Geometry Mode:** Enabled
-- **Cloud Anchor Mode:** Enabled (for the CLOUD tab)
-- **Semantic Mode:** leave Disabled. The SEMANTICS tab turns it on at runtime, only while the tab is open.
+- **Cloud Anchor Mode:** Disabled (must match the Cloud Anchors setting in B5)
+- **Semantic Mode:** leave Disabled. The Semantics lab turns it on at runtime, only while the lab is open.
 
 ### B9. Scene
 1. Delete the default *Main Camera*.
 2. *GameObject → XR → AR Session*.
 3. *GameObject → XR → XR Origin (Mobile AR)*. This creates the camera with `ARCameraManager`, `ARCameraBackground` and a `TrackedPoseDriver`. Set the camera's **Far Clip Plane to 1000**, because monsters can be about 80 m away.
-4. On **XR Origin**, *Add Component*: `AR Anchor Manager`, `AR Raycast Manager`, `AR Plane Manager`, `AR Earth Manager`, `AR Streetscape Geometry Manager`. On the Main Camera add `AR Occlusion Manager` (disabled; the STREETSCAPE tab turns it on).
+4. On **XR Origin**, *Add Component*: `AR Anchor Manager`, `AR Raycast Manager`, `AR Plane Manager`, `AR Earth Manager`, `AR Streetscape Geometry Manager`. On the Main Camera add `AR Occlusion Manager` (disabled; the Streetscape lab turns it on).
 5. *GameObject → Create Empty* named **ARCore Extensions**, then *Add Component → ARCore Extensions*, `AR Semantic Manager`, `AR Recording Manager` and `AR Playback Manager`. Drag in **Session** (AR Session), **Origin** (XR Origin), **Camera Manager** (the Main Camera) and **ARCore Extensions Config** (the asset from B8).
-6. Copy `GeospatialDemo/Assets/GeoMonsters/Scripts` and `Shaders` into your project. Create an empty **Showcase** object with `GeoLocationService`, `ShowcaseUI`, `StreetscapeVisualizer`, `ShowcaseContext`, `ShowcaseApp`, then the tabs in the order they appear in the app: `MonstersMode`, `EarthMode`, `PlaceMode`, `StreetscapeMode`, `SemanticsMode`, `CloudAnchorsMode`, `RecordMode`. Fill in `ShowcaseContext` (every manager above, plus a base material and a material with the `GeoMonsters/SemanticOverlay` shader). This is exactly what *Geo Monsters → 2. Rebuild demo scene* does in code.
-7. Check B5 and B8 once more: Cloud Anchors must be on in both places. Otherwise the build fails with "AuthenticationModule isn't compatible with the ARCoreExtensionsConfig".
+6. Copy `GeospatialDemo/Assets/GeoMonsters/Scripts` and `Shaders` into your project. Put everything from steps 2–5 under one empty **GeoCore** object, add a **Services** child with `GeoLocationService`, `LabHud` and `StreetscapeVisualizer`, and add `GeoCore` to the root. Fill in its fields (every manager above, plus a base material and a material with the `GeoMonsters/SemanticOverlay` shader). Save it as `Assets/GeoMonsters/Resources/GeoCore.prefab` and delete it from the scene: every lab loads it by itself. Then each lab scene is just one empty object with a lab script (`LabMenu`, `LabGps`, …). This is exactly what *Geo Monsters → 2. Rebuild Geo Core and lab scenes* does in code.
+7. Check B5 and B8 once more: Cloud Anchors must be **off in both places**. If only one is on, the build fails with "AuthenticationModule isn't compatible with the ARCoreExtensionsConfig".
 
 ### B10. Build
 *File → Build Profiles → Android → Build And Run*.
@@ -142,20 +141,22 @@ If you picked URP, open your *Universal Renderer Data* asset → **Add Renderer 
 
 ```
 Assets/GeoMonsters/
-  Scripts/Geo/GeoMath.cs              distance, bearing, offset, Web Mercator
+  Scripts/Geo/GeoMath.cs              distance, bearing, offset, Web Mercator, parse "lat, lng"
   Scripts/Geo/GeoProviders.cs         IGeoProvider + Editor mock / GPS / ARCore Geospatial
   Scripts/Geo/GeoLocationService.cs   picks the best provider every frame; VPS check
-  Scripts/Map/SlippyMapView.cs        OpenStreetMap raster tiles in a UI panel
-  Scripts/Game/Monster.cs             monster data + procedural monster model
+  Scripts/Core/GeoCore.cs             the shared AR rig, loaded once and kept between scenes
+  Scripts/Core/Lab.cs                 base class of a lab: OnLabStart / OnLabUpdate / OnTap / OnLabEnd
+  Scripts/Core/LocationStatus.cs      the status chip and its "Why?" hints
+  Scripts/UI/LabHud.cs                whole HUD built from code: title, chip, steps, card, buttons, map, menu
+  Scripts/Game/GeoPin.cs              put any object at lat/lng (anchor with VPS, GPS + compass without)
+  Scripts/Game/Monster.cs             procedural monster models
   Scripts/Game/StreetscapeVisualizer.cs  shows Google's building/terrain meshes
-  Scripts/UI/ShowcaseUI.cs            whole HUD built from code: tabs, card, buttons, map
-  Scripts/Showcase/ShowcaseApp.cs     switches tabs, routes taps, status + debug panel
-  Scripts/Showcase/ShowcaseContext.cs every AR manager in one place
-  Scripts/Showcase/DemoMode.cs        base class of a tab: Enter / Tick / OnTap / Exit
-  Scripts/Showcase/Modes/*.cs         one file per tab (Monsters, Earth, Place, Streetscape,
-                                      Semantics, CloudAnchors, Record)
+  Scripts/Map/SlippyMapView.cs        OpenStreetMap raster tiles in a UI panel
+  Scripts/Labs/NN_Name/Lab*.cs        one script per lab scene; 99_YourApp/MyApp.cs to start your own
+  Scenes/Menu.unity, Lab01_Gps.unity … the menu and one scene per lab
+  Resources/GeoCore.prefab            AR Session, XR Origin, ARCore Extensions, services
   Shaders/SemanticOverlay.shader      colours the Scene Semantics label image
-  Editor/GeoMonstersSetup.cs          menu: configure, rebuild scene, build APK
+  Editor/GeoMonstersSetup.cs          menu: configure, rebuild Geo Core and lab scenes, build APK
 ```
 
 **The fallback chain (`GeoLocationService`):**
@@ -165,17 +166,24 @@ Assets/GeoMonsters/
 
 The game only ever sees `IGeoProvider`. When an SDK dies (and they do, see the graveyard slide), you replace one class.
 
-What each tab shows, in plain words: [2026-geospatial-student-guide.md](2026-geospatial-student-guide.md).
+What each lab shows, in plain words: [2026-geospatial-student-guide.md](2026-geospatial-student-guide.md).
 
-**In AR (`MonstersMode`):**
-- **With a Geospatial fix,** every monster within 80 m gets an anchor of the selected type (`ResolveAnchorOnTerrainAsync`, `ResolveAnchorOnRooftopAsync` or `AddAnchor`). The monster model is parented to the anchor, so it stays at its real coordinate while you walk.
-- **Without a fix** (indoors, no key, no VPS), the nearest monster is placed 3 m in front of you. This is a classic "encounter" mode, so the demo works anywhere.
-- **Tap** a monster to throw a ball at it. The monster shrinks and is caught.
+**Placing things (`GeoPin`, used by labs 4, 5 and Your App):**
+- **With a Geospatial fix,** the object gets an anchor of the selected type (`ResolveAnchorOnTerrainAsync`, `ResolveAnchorOnRooftopAsync` or `AddAnchor`) and is parented to it, so it stays at its real coordinate while you walk.
+- **Without a fix** (indoors, no key, no VPS), it is placed by GPS distance and compass direction from you. Rough, but the labs work anywhere.
+- Size, height and anchor type can be changed while playing; the pin is placed again.
 
-**Reading the debug panel:**
+**Reading the status chip** (tap it for the full list):
 
-| Line | Meaning |
+| Chip | Meaning |
 |---|---|
+| green `VPS ±1.2 m` | Geospatial works. Good enough to anchor. |
+| amber `GPS ±12 m` | Only phone GPS. Outside, point at buildings across the street. |
+| amber `Fake GPS` | Unity editor: move with WASD, turn with Q/E. |
+| red `No location permission` | Allow location in Android settings, restart the app. |
+| `ARCore Earth: ErrorNotAuthorized` (in the list) | Key missing or wrong, ARCore API not enabled, or (Keyless) the SHA-1 or package name doesn't match. |
+
+---|---|
 | `Earth: Enabled / Tracking` | Geospatial works. |
 | `Earth: ErrorNotAuthorized` | Key missing or wrong, ARCore API not enabled, or (Keyless) the SHA-1 or package name doesn't match. |
 | `VPS here: Available / Unavailable` | Whether Street View localization exists at your GPS position. |
