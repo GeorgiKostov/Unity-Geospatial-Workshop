@@ -72,7 +72,7 @@ namespace GeoMonsters.Geo
             return new Vector2d(x, y);
         }
 
-        /// <summary>Reads "48.200830, 16.369920" (Google Maps format).</summary>
+        /// <summary>Reads "48.368370, 14.512900" (Google Maps format).</summary>
         public static bool TryParseCoordinates(string text, out GeoCoordinate result)
         {
             result = default;

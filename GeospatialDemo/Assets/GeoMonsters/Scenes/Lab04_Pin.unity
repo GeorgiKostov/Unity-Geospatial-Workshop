@@ -196,7 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45ca9c4c0cf0147dfad931f48a0d78cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GeoMonsters.Game.GeoPin
-  coordinates: 48.2005600, 16.3704650
+  coordinates: 48.3681000, 14.5134400
   heightAboveGround: 0
   anchorType: 0
   facingDegrees: 0
@@ -330,7 +330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45ca9c4c0cf0147dfad931f48a0d78cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GeoMonsters.Game.GeoPin
-  coordinates: 48.2008300, 16.3699200
+  coordinates: 48.3683700, 14.5129000
   heightAboveGround: 0
   anchorType: 0
   facingDegrees: 0
@@ -462,7 +462,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45ca9c4c0cf0147dfad931f48a0d78cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GeoMonsters.Game.GeoPin
-  coordinates: 48.2004000, 16.3697000
+  coordinates: 48.3679400, 14.5126000
   heightAboveGround: 0
   anchorType: 0
   facingDegrees: 0

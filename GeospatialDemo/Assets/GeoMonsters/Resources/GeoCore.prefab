@@ -479,8 +479,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GeoMonsters.Geo.GeoLocationService
   earthManager: {fileID: 930921707023046049}
-  mockLatitude: 48.20056
-  mockLongitude: 16.36992
+  mockLatitude: 48.3681
+  mockLongitude: 14.5129
   geospatialMaxHorizontalError: 20
 --- !u!114 &6620197942815070660
 MonoBehaviour:

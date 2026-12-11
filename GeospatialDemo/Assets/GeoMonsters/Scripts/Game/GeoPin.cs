@@ -25,8 +25,8 @@ namespace GeoMonsters.Game
     public class GeoPin : MonoBehaviour
     {
         [Header("Where")]
-        [Tooltip("Paste from Google Maps: right-click a spot, click the numbers. Example: 48.200830, 16.369920")]
-        [SerializeField] private string coordinates = "48.200830, 16.369920"; // 30 m north of the editor start position
+        [Tooltip("Paste from Google Maps: right-click a spot, click the numbers. Example: 48.368370, 14.512900")]
+        [SerializeField] private string coordinates = "48.368370, 14.512900"; // 30 m north of the editor start position
 
         [Tooltip("Metres above the ground (Terrain), above the roof (Rooftop) or above the phone's ground level (WGS84).")]
         [SerializeField] private float heightAboveGround = 0f;
@@ -60,6 +60,7 @@ namespace GeoMonsters.Game
         private string placedSettings;
         private float nextAnchorAttempt;
         private Scene homeScene; // the lab scene this pin belongs to
+        private System.Action cancelResolve; // stops an anchor request that is still running
 
         /// <summary>What the pin is doing right now (shown on the label).</summary>
         public string Status { get; private set; } = "waiting for location";
@@ -184,7 +185,9 @@ namespace GeoMonsters.Game
                 case AnchorMode.Terrain:
                 {
                     var promise = anchors.ResolveAnchorOnTerrainAsync(target.Latitude, target.Longitude, heightAboveGround, facing);
+                    cancelResolve = promise.Cancel;
                     yield return promise;
+                    cancelResolve = null;
                     Status = $"terrain anchor: {promise.Result.TerrainAnchorState}";
                     if (promise.Result.TerrainAnchorState == TerrainAnchorState.Success) newAnchor = promise.Result.Anchor;
                     break;
@@ -192,7 +195,9 @@ namespace GeoMonsters.Game
                 case AnchorMode.Rooftop:
                 {
                     var promise = anchors.ResolveAnchorOnRooftopAsync(target.Latitude, target.Longitude, heightAboveGround, facing);
+                    cancelResolve = promise.Cancel;
                     yield return promise;
+                    cancelResolve = null;
                     Status = $"rooftop anchor: {promise.Result.RooftopAnchorState}";
                     if (promise.Result.RooftopAnchorState == RooftopAnchorState.Success) newAnchor = promise.Result.Anchor;
                     break;
@@ -264,6 +269,8 @@ namespace GeoMonsters.Game
         public void Replace()
         {
             StopAllCoroutines();
+            cancelResolve?.Invoke();
+            cancelResolve = null;
             if (anchor != null) Destroy(anchor.gameObject); // destroyed at the end of the frame, after we unparent
             Unparent();
             anchor = null;
@@ -317,9 +324,15 @@ namespace GeoMonsters.Game
             return mesh;
         }
 
+        /// <summary>
+        /// Cleans up what lives outside this object: the label, the AR anchor (under the XR Origin,
+        /// which survives scene changes) and an anchor request that is still running.
+        /// </summary>
         private void OnDestroy()
         {
             if (label != null) Destroy(label.gameObject);
+            cancelResolve?.Invoke();
+            if (anchor != null) Destroy(anchor.gameObject);
         }
     }
 }

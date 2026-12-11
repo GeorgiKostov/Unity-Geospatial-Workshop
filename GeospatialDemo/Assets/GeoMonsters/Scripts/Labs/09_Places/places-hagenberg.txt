@@ -1,0 +1,30 @@
+# Places within 1.5 km of FH Hagenberg (Softwarepark), from OpenStreetMap (exported 11 Dec 2026).
+# Data (c) OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright
+# One place per line, tab-separated: latitude, longitude, name, then amenity, tourism or historic (its type). Lines starting with # are skipped.
+# Add your own: copy coordinates from Google Maps and write  48.3683, 14.5140, Lecture room  (commas work too).
+@lat	@lon	name	amenity	tourism	historic
+48.3669065	14.5174094	Hametner	restaurant		
+48.3661906	14.5143567	Schlossrestaurant	restaurant		
+48.3703870	14.5146428	Station183	restaurant		
+48.3677046	14.5160591	Honeder Naturbackstube	cafe		
+48.3682734	14.5133372	Campina	restaurant		
+48.3680673	14.5127585	Pub Loungerie	pub		
+48.3671724	14.5181373	Café Monika	cafe		
+48.3604166	14.5263821	Königreichssaal der Zeugen Jehovas	place_of_worship		
+48.3670216	14.5162527	Kriegerdenkmal			memorial
+48.3666442	14.5180360	Friedhof	place_of_worship		
+48.3660993	14.5145216	Hagenberg im Mühlkreis	townhall		
+48.3673582	14.5176537	Öffentliche Bibliothek der Pfarre und Gemeinde Hagenberg	library		
+48.3660494	14.5153143	Caravento Pizza & Restaurant	restaurant		
+48.3672065	14.5171014	Lavinya	fast_food		
+48.3671389	14.5101229	Hagenberg 20			ruins
+48.3702613	14.5146346	Salz und Pfeffer	restaurant		
+48.3706920	14.5159097	Park Restaurant	restaurant		
+48.3603064	14.5010657	Ortner STROM Lounge	restaurant		
+48.3601856	14.5010514	Ortner STROM Genussmarkt	restaurant		
+48.3660994	14.5148938	Schlosskirche	place_of_worship		
+48.3599763	14.5113817	Gasthaus Grundhacker	restaurant		
+48.3556794	14.5189128	Haltestelle Chili	restaurant		
+48.3603603	14.4997885	Landhotel Scheiben	restaurant	guest_house	
+48.3706510	14.5162183	Park Hotel Hagenberg		hotel	
+48.3662169	14.5138455	Schloss Hagenberg			castle

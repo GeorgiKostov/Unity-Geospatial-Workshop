@@ -18,7 +18,7 @@ Once the phone knows that, you can put a Unity object at a real latitude and lon
 | **GPS vs VPS** | GPS: satellites, roughly 5–20 m off. VPS (Visual Positioning System): matches the camera image against Street View and gets to about 1–5 m outdoors. |
 | **Accuracy** | Every pose (position plus facing direction) comes with an error estimate: horizontal and vertical in metres, heading in degrees. Read it before you trust a position. |
 | **Heading** | The direction the camera faces, in degrees from north. With VPS it's good to a few degrees; a phone compass alone is much worse. |
-| **Altitude** | Metres above the WGS84 ellipsoid (a mathematical Earth shape), **not** above sea level. In Vienna that's roughly 45–50 m higher than map heights. |
+| **Altitude** | Metres above the WGS84 ellipsoid (a mathematical Earth shape), **not** above sea level. In Austria that's roughly 45–50 m higher than map heights. |
 | **Anchor** | Pins a Unity object to the real world. **WGS84** = exact altitude you give. **Terrain** = on the ground. **Rooftop** = on top of the building (or the ground if there's none). |
 | **API key** | Lets the app use Google's ARCore service. Missing or wrong key → `ErrorNotAuthorized`, and the app falls back to plain GPS. |
 
@@ -82,6 +82,12 @@ Anywhere = works indoors too. Outdoors = needs streets and buildings in view (or
 - **Try it:** Outside: **RECORD**, walk past buildings, **STOP**. Inside: replay it, then open the other labs.
 - **In code:** `ARRecordingManager`, `ARPlaybackManager` (`LabRecord.cs`)
 
+### 9 Places: what is around me? (Outdoors)
+- **What it is:** Geospatial knows where you are, not what is around you. Cafés, the castle and the church come from OpenStreetMap: a plain text file in the lab folder (`places-hagenberg.txt`), one place per line. The nearest ones get a GeoPin, a coloured ball in AR and a dot on the map.
+- **Try it:** Walk to a place until the card says **You are at …**. Press **MAP** to see them all. Away from Hagenberg, press **LOAD NEAR ME**: it asks OpenStreetMap live for the places around you.
+- **Your own area:** run the query from `LabPlaces.cs` on [overpass-turbo.eu](https://overpass-turbo.eu), export it, and drag the file onto *Places File*. Or add a line by hand: `48.3683, 14.5140, Lecture room`.
+- **In code:** `Parse`, `ShowNearest`, `LoadNearMe` (`LabPlaces.cs`). Show "© OpenStreetMap contributors" whenever you use OSM data.
+
 ### Your App
 - **What it is:** One pinned cube and an empty `MyApp.cs` with ideas and the handy functions listed at the top. Start your own project here.
 
@@ -94,7 +100,7 @@ Anywhere = works indoors too. Outdoors = needs streets and buildings in view (or
 3. **Altitude is above the ellipsoid**, not sea level.
 4. Pick the anchor for the height: **Terrain** = ground, **Rooftop** = roof, **WGS84** = exact.
 5. A tap is **Unity space → `Convert` → lat/lng/alt**. Save coordinates, not objects.
-6. **Never commit an API key.** Use the environment variable.
+6. **Never commit an API key.** Paste it in *Geo Monsters → 0. Set API key*, never into Project Settings.
 7. **Record once outside**, debug inside.
 
 ---
@@ -102,23 +108,24 @@ Anywhere = works indoors too. Outdoors = needs streets and buildings in view (or
 ## Install and run
 
 1. On the phone: Android 10 or newer, *Google Play Services for AR* up to date, developer mode + USB debugging on.
-2. Build `GeoMonsters.apk` (see the setup guide). Copy it to the phone and tap it to install. With `adb` on your PATH: `adb install -r GeoMonsters.apk`.
+2. In Unity: *Geo Monsters → 0. Set API key…* (once per computer), then *Geo Monsters → 3. Build APK*. Copy `Builds/GeoMonsters.apk` to the phone and tap it to install. With `adb` on your PATH: `adb install -r GeoMonsters.apk`.
 3. Allow **camera** and **precise location**. If you denied one, allow it in Android settings and restart the app.
 4. Go outside, open lab **2 VPS**, and wait for "Good" or "Excellent".
 
 Tap the status chip (top right) to see every check: permission, GPS, AR tracking, API key, VPS coverage.
 
-**Editor test without a phone:** press Play in Unity. A mock location puts you at Karlsplatz, Vienna: W/S walks, A/D moves sideways, Q/E turns. AR does not run in the editor, but the labs, map, pins, spawning and UI do.
+**Editor test without a phone:** press Play in Unity. A mock location puts you on the FH Hagenberg campus: W/S walks, A/D moves sideways, Q/E turns. AR does not run in the editor, but the labs, map, pins, spawning and UI do.
 
 ## When something doesn't work
 
 | You see | It means | Do this |
 |---|---|---|
-| VPS lab: `ErrorNotAuthorized` | No valid key in the build | Rebuild with `GEOMONSTERS_ARCORE_API_KEY` set (setup guide, Part D) |
+| VPS lab: `ErrorNotAuthorized` | No valid key in the build | *Geo Monsters → 0. Set API key*, then build again |
 | Tracking stays `None` / error 20 m+ | Indoors, or only sky and ground in view | Go outside, point at buildings across the street |
 | VPS: `Unavailable` | No Street View coverage here | Try a bigger street; check coverage in Google Maps Street View |
 | Anchor floats or is in the ground | Wrong height reference | Use **Terrain** for things on the ground |
 | Semantics lab: "not supported" | Phone has no Scene Semantics | Watch on a classmate's phone |
+| Places lab: "OpenStreetMap didn't answer" | Its free server is busy, or no internet | Wait a minute and press **LOAD NEAR ME** again; the places from the file still work |
 | Pins and monsters are a few metres off | GPS only (amber chip) | That's on purpose: indoors it still works. Outdoors, wait for the green VPS chip |
 
-Setup from zero (Unity, packages, Google Cloud key): [2026-geospatial-setup-guide.md](2026-geospatial-setup-guide.md)
+Setup from zero (Unity, packages, Google Cloud key): [setup-guide.md](setup-guide.md)

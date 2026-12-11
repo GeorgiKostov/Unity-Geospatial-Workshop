@@ -12,13 +12,14 @@ A Unity project for location-based AR with Google's ARCore Geospatial API. It is
 | 6 Streetscape | Google's 3D buildings around you; hide things behind real walls | outdoors |
 | 7 Scene Semantics | Every camera pixel labelled: sky, building, road, person… | outdoors |
 | 8 Record & Replay | Record a walk outside, replay it indoors; the other labs work on the replay | anywhere |
+| 9 Places | Real cafés, castles and churches from OpenStreetMap, pinned around you and on the map | outdoors |
 | Your App | One pinned cube and an empty `MyApp.cs` to start your own idea | |
 
 ## What you need
 
 - **Unity 6000.5.4f1** with the Android Build Support module (tick OpenJDK and the Android SDK & NDK)
 - **An Android phone** on the [ARCore supported devices list](https://developers.google.com/ar/devices), plus a USB cable
-- **An ARCore API key** from your own Google Cloud project, for full Geospatial. Without a key the app falls back to GPS. The setup guide explains how to get one.
+- **An ARCore API key**, for full Geospatial (VPS). In the workshop your lecturer gives you one. Without a key the app still runs, on GPS only.
 
 ## Start
 
@@ -28,10 +29,11 @@ A Unity project for location-based AR with Google's ARCore Geospatial API. It is
    ```
    GitHub Desktop works too (*File → Clone repository*). Only if you can't use Git: *Code → Download ZIP*. Either way, use a short path without special characters, such as `C:\Unity\`. Do this at home: the first import takes about 10 minutes.
 2. In Unity Hub, open the `GeospatialDemo/` folder.
-3. Switch the platform to Android and build with **Geo Monsters → 3. Build APK**.
-4. Go outside. Geospatial needs streets and buildings in view.
+3. **Geo Monsters → 0. Set API key…**: paste the key and click **Save**. You do this once per computer.
+4. Switch the platform to Android (*File → Build Profiles → Android → Switch Platform*) and build with **Geo Monsters → 3. Build APK**.
+5. Go outside. Geospatial needs streets and buildings in view.
 
-In the Unity editor every lab runs with a fake location (move with WASD, turn with Q/E). AR itself only runs on the phone.
+In the Unity editor every lab runs with a fake location on the FH Hagenberg campus (move with WASD, turn with Q/E). AR itself only runs on the phone.
 
 ## Pin your own object (2 minutes)
 
@@ -59,4 +61,4 @@ In the Unity editor every lab runs with a fake location (move with WASD, turn wi
 
 ## Never commit your API key
 
-This repo is public. The build reads the key from the environment variable `GEOMONSTERS_ARCORE_API_KEY`, so it never has to live in a file.
+This repo is public. **0. Set API key** saves the key in Unity's preferences on your computer, outside the project. Every Android build copies it into the ARCore settings just before building and blanks it again straight after, so it never stays in a project file. The environment variable `GEOMONSTERS_ARCORE_API_KEY` works too, and wins if it is set.

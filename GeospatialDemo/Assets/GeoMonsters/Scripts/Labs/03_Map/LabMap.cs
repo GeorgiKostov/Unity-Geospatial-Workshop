@@ -86,7 +86,7 @@ namespace GeoMonsters.Labs
         private void CopyMarker()
         {
             if (dropped == null) { Hud.ShowMessage("Tap the map first"); return; }
-            // Same format as Google Maps ("48.200830, 16.369920"), with dots even on a German phone
+            // Same format as Google Maps ("48.368370, 14.512900"), with dots even on a German phone
             var inv = System.Globalization.CultureInfo.InvariantCulture;
             GUIUtility.systemCopyBuffer = dropped.Value.Latitude.ToString("F6", inv) + ", " + dropped.Value.Longitude.ToString("F6", inv);
             Hud.ShowMessage("Copied " + GUIUtility.systemCopyBuffer + "\nPaste it into a GeoPin");

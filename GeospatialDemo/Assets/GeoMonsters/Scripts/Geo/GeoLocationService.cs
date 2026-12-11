@@ -16,9 +16,9 @@ namespace GeoMonsters.Geo
         [Header("References")]
         [SerializeField] private AREarthManager earthManager;
 
-        [Header("Editor mock start position (Karlsplatz, Vienna)")]
-        [SerializeField] private double mockLatitude = 48.200560;
-        [SerializeField] private double mockLongitude = 16.369920;
+        [Header("Editor mock start position (FH Hagenberg campus)")]
+        [SerializeField] private double mockLatitude = 48.368100;
+        [SerializeField] private double mockLongitude = 14.512900;
 
         [Header("When is Geospatial good enough?")]
         [Tooltip("Use Geospatial only if its horizontal accuracy is better than this (meters).")]

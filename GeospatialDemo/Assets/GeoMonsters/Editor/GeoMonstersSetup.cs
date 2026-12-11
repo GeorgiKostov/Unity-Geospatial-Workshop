@@ -10,6 +10,7 @@ using Google.XR.ARCoreExtensions.Internal;
 using Unity.XR.CoreUtils;
 using UnityEditor;
 using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEditor.XR.Management;
 using UnityEditor.XR.Management.Metadata;
@@ -25,7 +26,8 @@ namespace GeoMonsters.EditorTools
 {
     /// <summary>
     /// One-click project setup and build. Every step here is also described by hand in
-    /// Course/2026-geospatial-setup-guide.md, so students can see what each setting does.
+    /// Docs/setup-guide.md, so students can see what each setting does.
+    /// The API key is handled by ApiKeyWindow.cs (Geo Monsters > 0. Set API key).
     /// Batch mode: Unity -batchmode -projectPath . -buildTarget Android -executeMethod GeoMonsters.EditorTools.GeoMonstersSetup.SetupAndBuild -quit
     /// </summary>
     public static class GeoMonstersSetup
@@ -34,7 +36,6 @@ namespace GeoMonsters.EditorTools
         private const string SceneFolder = Root + "/Scenes";
         private const string CorePrefabPath = Root + "/Resources/GeoCore.prefab";
         private const string ApkPath = "Builds/GeoMonsters.apk";
-        private const string ApiKeyEnvironmentVariable = "GEOMONSTERS_ARCORE_API_KEY";
 
         [MenuItem("Geo Monsters/1. Configure project settings")]
         public static void ConfigureProject()
@@ -76,17 +77,25 @@ namespace GeoMonsters.EditorTools
             Lab<LabMap>("Lab03_Map");
             Lab<LabPin>("Lab04_Pin", _ =>
             {
-                // Three example pins around the editor's fake start position (Karlsplatz, Vienna)
-                Pin("Cube 30 m north", PrimitiveType.Cube, Vector3.one, "48.200830, 16.369920", PinLook.ThisObject, 1f);
-                Pin("Pillar 40 m east", PrimitiveType.Cylinder, new Vector3(0.5f, 5f, 0.5f), "48.200560, 16.370465", PinLook.ThisObject, 1f);
-                Pin("Big Rumbler", PrimitiveType.Cube, Vector3.one, "48.200400, 16.369700", PinLook.Rumbler, 3f);
+                // Three example pins around the editor's fake start position (FH Hagenberg campus)
+                Pin("Cube 30 m north", PrimitiveType.Cube, Vector3.one, "48.368370, 14.512900", PinLook.ThisObject, 1f);
+                Pin("Pillar 40 m east", PrimitiveType.Cylinder, new Vector3(0.5f, 5f, 0.5f), "48.368100, 14.513440", PinLook.ThisObject, 1f);
+                Pin("Big Rumbler", PrimitiveType.Cube, Vector3.one, "48.367940, 14.512600", PinLook.Rumbler, 3f);
             });
             Lab<LabMonsters>("Lab05_Monsters");
             Lab<LabStreetscape>("Lab06_Streetscape");
             Lab<LabSemantics>("Lab07_Semantics");
             Lab<LabRecord>("Lab08_Record");
+            Lab<LabPlaces>("Lab09_Places", scene =>
+            {
+                // The OpenStreetMap export shipped with the lab (places around FH Hagenberg)
+                var so = new SerializedObject(scene.GetRootGameObjects()[0].GetComponent<LabPlaces>());
+                so.FindProperty("placesFile").objectReferenceValue =
+                    AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/Scripts/Labs/09_Places/places-hagenberg.txt");
+                so.ApplyModifiedPropertiesWithoutUndo();
+            });
             Lab<MyApp>("Lab99_YourApp", _ =>
-                Pin("My Cube", PrimitiveType.Cube, Vector3.one, "48.200830, 16.369920", PinLook.ThisObject, 1f));
+                Pin("My Cube", PrimitiveType.Cube, Vector3.one, "48.368370, 14.512900", PinLook.ThisObject, 1f));
 
             EditorBuildSettings.scenes = scenes.ToArray();
             EditorSceneManager.OpenScene(scenes[0].path);
@@ -214,8 +223,15 @@ namespace GeoMonsters.EditorTools
                 options = BuildOptions.None
             };
             EditorUserBuildSettings.buildAppBundle = false;
-            var report = BuildPipeline.BuildPlayer(options);
-            ForgetApiKeyFromEnvironment();
+            BuildReport report;
+            try
+            {
+                report = BuildPipeline.BuildPlayer(options); // the key goes in and out via GeoMonstersApiKeyBuildHook
+            }
+            finally
+            {
+                GeoMonstersApiKey.TakeOutOfSettings();
+            }
             Debug.Log($"[GeoMonsters] Build {report.summary.result}: {ApkPath} ({report.summary.totalSize / (1024 * 1024)} MB)");
             if (Application.isBatchMode && report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
             {
@@ -284,41 +300,13 @@ namespace GeoMonsters.EditorTools
             settings.CloudAnchorEnabled = false;  // must match CloudAnchorMode in the config, or the build fails
             settings.IsIOSSupportEnabled = false;
             settings.AndroidAuthenticationStrategySetting = AndroidAuthenticationStrategy.ApiKey;
-            string key = ReadApiKey();
-            if (!string.IsNullOrEmpty(key))
-            {
-                settings.AndroidCloudServicesApiKey = key;
-            }
-            if (string.IsNullOrEmpty(settings.AndroidCloudServicesApiKey))
+            // The key itself is NOT written here: it is only put in during a build (see ApiKeyWindow.cs).
+            if (GeoMonstersApiKey.Current == "")
             {
                 Debug.LogWarning("[GeoMonsters] No ARCore API key set. The app runs, but Geospatial reports " +
-                                 "ErrorNotAuthorized and the game falls back to GPS. See Course/2026-geospatial-setup-guide.md, Part D.");
+                                 "ErrorNotAuthorized and the game falls back to GPS. Use Geo Monsters > 0. Set API key.");
             }
             settings.Save();
-        }
-
-        /// <summary>
-        /// The repo is public: if the key came from the environment variable, blank it in
-        /// ProjectSettings/ARCoreExtensionsProjectSettings.json again after the build.
-        /// </summary>
-        private static void ForgetApiKeyFromEnvironment()
-        {
-            if (string.IsNullOrEmpty(ReadApiKey())) return;
-            ARCoreExtensionsProjectSettings settings = ARCoreExtensionsProjectSettings.Instance;
-            settings.AndroidCloudServicesApiKey = "";
-            settings.Save();
-        }
-
-        /// <summary>
-        /// The key from the environment variable. If Unity Hub was started before the variable was set,
-        /// the process does not see it yet, so on Windows we also read the user's stored variables directly.
-        /// </summary>
-        private static string ReadApiKey()
-        {
-            string key = Environment.GetEnvironmentVariable(ApiKeyEnvironmentVariable);
-            if (string.IsNullOrEmpty(key) && Application.platform == RuntimePlatform.WindowsEditor)
-                key = Environment.GetEnvironmentVariable(ApiKeyEnvironmentVariable, EnvironmentVariableTarget.User);
-            return key?.Trim();
         }
 
         // ---------------- helpers ----------------

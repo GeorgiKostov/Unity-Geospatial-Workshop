@@ -60,7 +60,7 @@ namespace GeoMonsters.Core
                 return "Allow location for this app in the Android settings, then restart it.";
             EarthState earth = geo.Geospatial.EarthState;
             if (earth == EarthState.ErrorNotAuthorized)
-                return "The build has no valid ARCore API key. Set GEOMONSTERS_ARCORE_API_KEY and build again (see the setup guide).";
+                return "The build has no valid ARCore API key. In Unity: Geo Monsters > 0. Set API key, then build again.";
             if (!geo.Gps.HasFix)
                 return "Go outside or near a window. GPS does not work well indoors or underground.";
             if (geo.VpsStatus.Contains("Unavailable"))

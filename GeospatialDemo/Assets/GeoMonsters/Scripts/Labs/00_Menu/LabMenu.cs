@@ -25,6 +25,7 @@ namespace GeoMonsters.Labs
                 Card("6  Streetscape", "Google's 3D buildings around you. Hide things behind real walls.", "outdoors", "Lab06_Streetscape"),
                 Card("7  Scene Semantics", "Every camera pixel labelled: sky, building, road, person...", "outdoors", "Lab07_Semantics"),
                 Card("8  Record & Replay", "Record a walk outside, replay it indoors. All labs work on the replay.", "anywhere", "Lab08_Record"),
+                Card("9  Places", "Real cafés, castles and churches from OpenStreetMap, pinned around you.", "outdoors", "Lab09_Places"),
                 Card("Your App", "An empty starting point with one pinned cube. Build your own idea here.", "", "Lab99_YourApp"),
             });
         }

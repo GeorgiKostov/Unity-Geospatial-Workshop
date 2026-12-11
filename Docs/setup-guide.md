@@ -50,16 +50,16 @@ Checked on 2026-12-04 with Unity **6000.5.4f1**, AR Foundation **6.7.1**, ARCore
    ```
 2. **Open it.** Unity Hub → *Add* → `Unity-Geospatial-Workshop/GeospatialDemo` → open with 6000.5.4f1. The first import takes a few minutes.
 3. **Switch to Android.** *File → Build Profiles → Android → Switch Platform*.
-4. **Add the ARCore API key** (Part D below). Without a key the app still runs, but it only uses GPS.
+4. **Add the ARCore API key.** *Geo Monsters → 0. Set API key…*, paste the key, **Save** (Part D says where the key comes from). Without a key the app still runs, but it only uses GPS.
 5. **Run the setup menu.** *Geo Monsters → 1. Configure project settings*. The lab scenes are already in the repo; *2. Rebuild Geo Core and lab scenes* only regenerates them from code (it overwrites your changes to them).
 6. **Build.** Plug in the phone with USB debugging on, then *Geo Monsters → 3. Build APK*. The APK lands at `GeospatialDemo/Builds/GeoMonsters.apk`. Install it:
    ```powershell
    & "C:\Program Files\Unity\Hub\Editor\6000.5.4f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe" install -r Unity-Geospatial-Workshop\GeospatialDemo\Builds\GeoMonsters.apk
    ```
-   Build with the menu, not *File → Build Profiles → Build And Run*: only *3. Build APK* blanks the API key in the settings file again afterwards. If you do use Build And Run, clear the key in the ARCore Extensions settings before you commit.
+   *Build And Run* from *File → Build Profiles* works too: every Android build puts the saved key in first and blanks it again afterwards.
 7. **Play outside.** Allow camera and precise location. Open lab **2 VPS** and point at buildings until it shows **Good** or **Excellent** and the status chip turns green (tap the chip to see every check). Then open **5 Monsters** and tap **AR VIEW**.
 
-**Editor test without a phone:** press Play. The editor mock puts you at Karlsplatz, Vienna. W/S walks, A/D moves sideways, Q/E turns. AR does not run in the editor, but the map, spawning and UI all do.
+**Editor test without a phone:** press Play. The editor mock puts you on the FH Hagenberg campus. W/S walks, A/D moves sideways, Q/E turns. AR does not run in the editor, but the map, spawning and UI all do.
 
 ---
 
@@ -157,6 +157,7 @@ Assets/GeoMonsters/
   Resources/GeoCore.prefab            AR Session, XR Origin, ARCore Extensions, services
   Shaders/SemanticOverlay.shader      colours the Scene Semantics label image
   Editor/GeoMonstersSetup.cs          menu: configure, rebuild Geo Core and lab scenes, build APK
+  Editor/ApiKeyWindow.cs              menu: Set API key; puts the key into every Android build and takes it out again
 ```
 
 **The fallback chain (`GeoLocationService`):**
@@ -202,11 +203,9 @@ Do this once per team: one person owns the Google Cloud project and shares the k
 3. *APIs & Services → Credentials → Create credentials → API key*.
 4. **Restrict the key:** *API restrictions → Restrict key → ARCore API* only. If you like, also add *Application restrictions → Android apps* with the package name and SHA-1 of each student's debug keystore. Delete the key after the semester.
 5. **Billing:** Google documents quotas (1,000 sessions per minute per project) but no price for the ARCore API. Whether a billing account is required is not clearly documented. If you see `ErrorNotAuthorized` with a correct key, link a billing account and set a €1 budget alert. *(Test this before the course.)*
-6. **Give the key to the build without committing it.** Set a user environment variable (Windows PowerShell):
-   ```powershell
-   [Environment]::SetEnvironmentVariable("GEOMONSTERS_ARCORE_API_KEY", "PASTE-KEY-HERE", "User")
-   ```
-   Menu *Geo Monsters → 1. Configure project settings* reads it and injects it; *3. Build APK* blanks the key in the settings file again after the build, so run 1 before every 3. You don't need to restart Unity Hub: the script also reads your stored Windows user variables. On macOS or Linux, `export GEOMONSTERS_ARCORE_API_KEY=...` in a terminal and start Unity Hub from that terminal.
+6. **Give the key to the build without committing it.** *Geo Monsters → 0. Set API key…*, paste, **Save**. The key is stored in Unity's EditorPrefs on that computer (outside the project). Every Android build copies it into the ARCore Extensions settings just before building and blanks it again afterwards, so `ProjectSettings/ARCoreExtensionsProjectSettings.json` stays empty in git. Never paste the key into *Project Settings → ARCore Extensions* directly: that file is in the repo.
+   For a build server, set the environment variable `GEOMONSTERS_ARCORE_API_KEY` instead; it wins over the saved key.
+   The key does end up inside the APK, where anyone with the file can read it. So keep it restricted to the ARCore API (step 4), don't post APKs publicly, and delete the key after the course.
 
 **Keyless (the more secure alternative):** set *Android Authentication Strategy = Keyless*, then in Cloud create *Credentials → OAuth client ID → Android* with the package name and the SHA-1 of the signing key. Get the SHA-1 with:
 ```powershell
